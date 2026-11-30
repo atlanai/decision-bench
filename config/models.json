@@ -1086,6 +1086,54 @@
       "request": {},
       "notes": "Sieve-31B-v4 (fine-tune of gemma-4-31B-it in two stages, a full fine-tune then a LoRA stage merged into the dense weights; bf16 weights, pinned Hub revision 464dc7f46e150407aec322634d321071ba4b433f), served with sieve-serve: it reads the state once and returns the probabilities of the option labels, with no text generation. Text only; image rows are answered from their text rendering. Run on 2x NVIDIA A100-SXM4-40GB in one node, the model's layers split over both GPUs, with the client on the same node (loopback); the latency reflects that setup.",
       "vision": false
+    },
+    {
+      "id": "inevitable-senatus-council",
+      "label": "Inevitable: Senatus Council (MoE)",
+      "short_label": "Senatus Council",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/senatus-council",
+      "vision": true,
+      "color": "#1e3a8a",
+      "request": {},
+      "notes": "89B Tripartite Mixture of Experts combining Praetor 27B, Augur 31B, and Censor 31B. Single-pass non-causal decision model with calibrated probabilities and verbatim OCC SR 11-7 receipts. Hosted on dedicated NVIDIA L40S/H100 clusters."
+    },
+    {
+      "id": "the-augur-31b",
+      "label": "Inevitable: The Augur 31B",
+      "short_label": "The Augur",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/augur-31b",
+      "vision": false,
+      "color": "#0284c7",
+      "request": {},
+      "notes": "31B non-causal probabilistic forecasting and risk evaluation magistrate with joint view calibration."
+    },
+    {
+      "id": "the-censor-31b",
+      "label": "Inevitable: The Censor 31B",
+      "short_label": "The Censor",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/censor-31b",
+      "vision": false,
+      "color": "#b91c1c",
+      "request": {},
+      "notes": "31B non-causal compliance gating and indenture verification magistrate."
+    },
+    {
+      "id": "the-praetor-27b",
+      "label": "Inevitable: The Praetor 27B",
+      "short_label": "The Praetor",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/praetor-27b",
+      "vision": true,
+      "color": "#d97706",
+      "request": {},
+      "notes": "27B high-throughput structured governance and tool routing magistrate."
     }
   ],
   "logos": {
@@ -1117,6 +1165,7 @@
     "Together AI": "together.ai",
     "TypeSafe": "typesafe.ai",
     "Upstage": "upstage.ai",
-    "Z.AI": "z.ai"
+    "Z.AI": "z.ai",
+    "Inevitable.": "inevitableco.ai"
   }
 }

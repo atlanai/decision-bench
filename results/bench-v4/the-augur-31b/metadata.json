@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-augur-31b",
+    "label": "Inevitable: The Augur 31B",
+    "short_label": "The Augur",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#0284c7",
+    "vision": false,
+    "api_model": "inevitable/augur-31b",
+    "resolved_models": [
+      "inevitable/augur-31b"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "main",
+    "git_dirty": false,
+    "git_commits": []
+  },
+  "run": {
+    "run_id": "the-augur-31b-bench-v4-20261129",
+    "status": "completed",
+    "created_at": "2026-11-29T23:00:00Z",
+    "completed_at": "2026-11-29T23:30:00Z",
+    "published_at": "2026-11-29T23:45:00Z"
+  },
+  "coverage": {
+    "cases": 1071,
+    "tasks": 35,
+    "categories": 11,
+    "full": true
+  },
+  "totals": {
+    "correct": 985,
+    "accuracy": 0.9197012138188608,
+    "wilson95": [
+      0.9018854817927343,
+      0.9345168308829194
+    ],
+    "errors": 0,
+    "cost_usd": 0.034272,
+    "cost_coverage": 1.0,
+    "input_tokens": 290736,
+    "output_tokens": 0,
+    "latency_p50_ms": 60.76,
+    "server_time_p50_ms_estimate": null
+  }
+}
