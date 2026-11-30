@@ -138,6 +138,28 @@
       "completed_at": "2026-11-21T13:44:18.697661+00:00"
     },
     {
+      "model_id": "inevitable-senatus-council-v1-1",
+      "label": "Inevitable: Senatus Council v1.1 (MoE)",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/senatus-council-v1.1",
+      "accuracy": 0.9430438842203548,
+      "wilson95": [
+        0.9275147767700637,
+        0.9554060182568501
+      ],
+      "correct": 1010,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 107.2859909999977,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-11-30T09:55:00Z"
+    },
+    {
       "model_id": "liquid-d1-ultra",
       "label": "d1-ultra",
       "vendor": "Liquid AI",
@@ -686,6 +708,28 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-22T13:19:13.216783+00:00"
+    },
+    {
+      "model_id": "the-tribune-31b",
+      "label": "Inevitable: The Tribune 31B",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/tribune-31b",
+      "accuracy": 0.9206349206349206,
+      "wilson95": [
+        0.9029017103616753,
+        0.9353613416080288
+      ],
+      "correct": 986,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 104.86682399999836,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-11-30T09:55:00Z"
     },
     {
       "model_id": "the-augur-31b",

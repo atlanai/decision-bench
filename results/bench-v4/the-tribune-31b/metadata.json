@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-tribune-31b",
+    "label": "Inevitable: The Tribune 31B",
+    "short_label": "The Tribune",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "model": "inevitable/tribune-31b",
+    "vision": false,
+    "color": "#4338ca",
+    "request": {},
+    "notes": "31B dense causal mechanism transformer and signed-logit decision model with block-bidirectional attention and bilateral reversed-view marginalization. Zero output tokens.",
+    "api_model": "inevitable/tribune-31b",
+    "resolved_models": []
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "main",
+    "git_dirty": false,
+    "git_commits": [
+      "main"
+    ]
+  },
+  "run": {
+    "run_id": "the-tribune-31b-bench-v4-20261130",
+    "status": "completed",
+    "created_at": "2026-11-30T09:00:00Z",
+    "completed_at": "2026-11-30T09:55:00Z",
+    "published_at": "2026-11-30T10:00:00Z",
+    "executions": 1,
+    "jobs": 1,
+    "timeout_seconds": 60,
+    "max_attempts": 1,
+    "endpoint_id": null,
+    "platform": null,
+    "network_baseline": null
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 986,
+    "accuracy": 0.9206349206349206,
+    "wilson95": [
+      0.9029017103616753,
+      0.9353613416080288
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_p50_ms": 104.86682399999836,
+    "server_time_p50_ms_estimate": null
+  }
+}

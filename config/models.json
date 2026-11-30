@@ -1134,6 +1134,30 @@
       "color": "#d97706",
       "request": {},
       "notes": "27B high-throughput structured governance and tool routing magistrate."
+    },
+    {
+      "id": "the-tribune-31b",
+      "label": "Inevitable: The Tribune 31B",
+      "short_label": "The Tribune",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/tribune-31b",
+      "vision": false,
+      "color": "#4338ca",
+      "request": {},
+      "notes": "31B dense causal mechanism transformer and signed-logit decision model with block-bidirectional attention and bilateral reversed-view marginalization. Zero output tokens."
+    },
+    {
+      "id": "inevitable-senatus-council-v1-1",
+      "label": "Inevitable: Senatus Council v1.1 (MoE)",
+      "short_label": "Senatus Council v1.1",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/senatus-council-v1.1",
+      "vision": true,
+      "color": "#312e81",
+      "request": {},
+      "notes": "Multimodal Mixture-of-Experts Decision Council routing interventional covenants to The Tribune and visual state verification to an integrated visual decision magistrate. Zero output tokens."
     }
   ],
   "logos": {
