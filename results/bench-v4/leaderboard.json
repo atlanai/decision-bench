@@ -94,6 +94,28 @@
       "completed_at": "2026-10-08T15:50:51.499968+00:00"
     },
     {
+      "model_id": "inevitable-senatus-council-v1-1",
+      "label": "Inevitable: Senatus Council v1.1 (Multimodal MoE)",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/senatus-council-v1-1",
+      "accuracy": 0.9439775910364145,
+      "wilson95": [
+        0.9285513026773219,
+        0.9562302316436423
+      ],
+      "correct": 1011,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 1055.862791952677,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T14:51:09.078721+00:00"
+    },
+    {
       "model_id": "drex-max-finance",
       "label": "Drex Max Finance",
       "vendor": "Nace",
