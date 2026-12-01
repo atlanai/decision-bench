@@ -50,6 +50,28 @@
       "completed_at": "2026-10-13T17:05:19.522936+00:00"
     },
     {
+      "model_id": "inevitable-senatus-council",
+      "label": "Inevitable: Senatus Council 1.2",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/senatus-council",
+      "accuracy": 0.9467787114845938,
+      "wilson95": [
+        0.9316672604075171,
+        0.9586964917955982
+      ],
+      "correct": 1014,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 1431.4968750113621,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T19:25:50.050775+00:00"
+    },
+    {
       "model_id": "liquid-d1.2-ultra",
       "label": "d1.2-ultra",
       "vendor": "Liquid AI",
@@ -270,6 +292,28 @@
       "completed_at": "2026-11-21T13:44:23.632675+00:00"
     },
     {
+      "model_id": "the-augur-31b",
+      "label": "Inevitable: The Augur 31B",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/augur-31b",
+      "accuracy": 0.9411764705882353,
+      "wilson95": [
+        0.925444771056673,
+        0.95375454538214
+      ],
+      "correct": 1008,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 601.4557500020601,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T19:18:06.315269+00:00"
+    },
+    {
       "model_id": "drex-max",
       "label": "Drex Max",
       "vendor": "Nace",
@@ -402,6 +446,28 @@
       "completed_at": "2026-11-22T12:48:28.296183+00:00"
     },
     {
+      "model_id": "the-censor-31b",
+      "label": "Inevitable: The Censor 31B",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/censor-31b",
+      "accuracy": 0.934640522875817,
+      "wilson95": [
+        0.9182295152893633,
+        0.947944626091097
+      ],
+      "correct": 1001,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 665.1536250137724,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T19:13:24.617429+00:00"
+    },
+    {
       "model_id": "gemini-decision-1",
       "label": "Gemini Decision 1",
       "vendor": "Google",
@@ -466,6 +532,28 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-22T12:44:22.485547+00:00"
+    },
+    {
+      "model_id": "the-praetor-27b",
+      "label": "Inevitable: The Praetor 27B",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/praetor-27b",
+      "accuracy": 0.9299719887955182,
+      "wilson95": [
+        0.9131015281811805,
+        0.9437689167290277
+      ],
+      "correct": 996,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 946.7602919903584,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T19:17:13.389103+00:00"
     },
     {
       "model_id": "morph-reflex",

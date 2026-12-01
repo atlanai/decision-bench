@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-augur-31b",
+    "label": "Inevitable: The Augur 31B",
+    "short_label": "The Augur",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#0284c7",
+    "vision": true,
+    "api_model": "inevitable/augur-31b",
+    "resolved_models": [
+      "inevitable-augur-31b"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "6aec5e9215d371d0f625f1ef17496c5f735b6911",
+    "git_dirty": false,
+    "git_commits": [
+      "6aec5e9215d371d0f625f1ef17496c5f735b6911"
+    ]
+  },
+  "run": {
+    "run_id": "the-augur-31b-bench-v4-h100-mm",
+    "status": "completed",
+    "created_at": "2026-12-01T19:09:57.630120+00:00",
+    "completed_at": "2026-12-01T19:18:06.315269+00:00",
+    "published_at": "2026-12-01T19:47:09.287645+00:00",
+    "executions": 2,
+    "jobs": 2,
+    "timeout_seconds": 240,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-dd19b3174e9f",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.2073329892009497,
+      "tcp_connect_ms": 79.7228750307113,
+      "tls_handshake_ms": 100.89504200732335
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 1008,
+    "accuracy": 0.9411764705882353,
+    "wilson95": [
+      0.925444771056673,
+      0.95375454538214
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": 2121240,
+    "output_tokens": 0,
+    "latency_p50_ms": 601.4557500020601,
+    "server_time_p50_ms_estimate": null
+  }
+}

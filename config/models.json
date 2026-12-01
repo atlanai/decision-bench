@@ -1086,6 +1086,54 @@
       "request": {},
       "notes": "Sieve-31B-v4 (fine-tune of gemma-4-31B-it in two stages, a full fine-tune then a LoRA stage merged into the dense weights; bf16 weights, pinned Hub revision 464dc7f46e150407aec322634d321071ba4b433f), served with sieve-serve: it reads the state once and returns the probabilities of the option labels, with no text generation. Text only; image rows are answered from their text rendering. Run on 2x NVIDIA A100-SXM4-40GB in one node, the model's layers split over both GPUs, with the client on the same node (loopback); the latency reflects that setup.",
       "vision": false
+    },
+    {
+      "id": "the-augur-31b",
+      "label": "Inevitable: The Augur 31B",
+      "short_label": "The Augur",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/augur-31b",
+      "vision": true,
+      "color": "#0284c7",
+      "request": {},
+      "notes": "31B dense non-causal multimodal decision model (FP8 on Modal) using bilateral reversed-view marginalization. Native text and image evidence."
+    },
+    {
+      "id": "the-censor-31b",
+      "label": "Inevitable: The Censor 31B",
+      "short_label": "The Censor",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/censor-31b",
+      "vision": true,
+      "color": "#b91c1c",
+      "request": {},
+      "notes": "31B dense non-causal multimodal decision model (FP8 on Modal) specialized in compliance gating, SQL/schema validation, and indenture review. Native text and image evidence."
+    },
+    {
+      "id": "the-praetor-27b",
+      "label": "Inevitable: The Praetor 27B",
+      "short_label": "The Praetor",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/praetor-27b",
+      "vision": true,
+      "color": "#d97706",
+      "request": {},
+      "notes": "27B dense multimodal decision model (FP8 on Modal) for grounded categorical classification, engineering diff auditing, and tool routing. Native text and image evidence."
+    },
+    {
+      "id": "inevitable-senatus-council",
+      "label": "Inevitable: Senatus Council 1.2",
+      "short_label": "Senatus Council 1.2",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/senatus-council",
+      "vision": true,
+      "color": "#1e3a8a",
+      "request": {},
+      "notes": "89B multimodal tripartite consensus ensemble combining live /v1/systemone probability distributions in parallel from The Praetor 27B, The Augur 31B, and The Censor 31B (FP8 on Modal) via equal-weight log-odds pooling (Log-Pool) with pairwise epistemic tension flagging (tau > 0.18). Native text and image evidence."
     }
   ],
   "logos": {
@@ -1117,6 +1165,7 @@
     "Together AI": "together.ai",
     "TypeSafe": "typesafe.ai",
     "Upstage": "upstage.ai",
-    "Z.AI": "z.ai"
+    "Z.AI": "z.ai",
+    "Inevitable.": "inevitableco.ai"
   }
 }

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-praetor-27b",
+    "label": "Inevitable: The Praetor 27B",
+    "short_label": "The Praetor",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#d97706",
+    "vision": true,
+    "api_model": "inevitable/praetor-27b",
+    "resolved_models": [
+      "inevitable-praetor-27b"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "6aec5e9215d371d0f625f1ef17496c5f735b6911",
+    "git_dirty": false,
+    "git_commits": [
+      "6aec5e9215d371d0f625f1ef17496c5f735b6911"
+    ]
+  },
+  "run": {
+    "run_id": "the-praetor-27b-bench-v4-h100-mm",
+    "status": "completed",
+    "created_at": "2026-12-01T19:10:03.923862+00:00",
+    "completed_at": "2026-12-01T19:17:13.389103+00:00",
+    "published_at": "2026-12-01T19:47:11.720081+00:00",
+    "executions": 2,
+    "jobs": 2,
+    "timeout_seconds": 240,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-c91af66f279d",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 1.9851250108331442,
+      "tcp_connect_ms": 80.05104097537696,
+      "tls_handshake_ms": 97.33004198642448
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 996,
+    "accuracy": 0.9299719887955182,
+    "wilson95": [
+      0.9131015281811805,
+      0.9437689167290277
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_p50_ms": 946.7602919903584,
+    "server_time_p50_ms_estimate": 687.3430430423468
+  }
+}
