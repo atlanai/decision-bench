@@ -1109,7 +1109,7 @@
       "vision": false,
       "color": "#b91c1c",
       "request": {},
-      "notes": "31B dense non-causal decision model (inevitable-decision-31b-2.0: Bison-1 base + Stage-8 LoRA merged, FP8 on NVIDIA H100 via Modal). Text only; image rows are answered from their text rendering."
+      "notes": "31B dense non-causal decision model (inevitable-decision-31b-2.0, FP8 on NVIDIA H100 via Modal). Text only; image rows are answered from their text rendering."
     },
     {
       "id": "the-praetor-27b",
@@ -1121,7 +1121,7 @@
       "vision": false,
       "color": "#d97706",
       "request": {},
-      "notes": "27B dense decision model (pplx-decider-v1.1-27b base with merged prism-decider-27b-1.0 LoRA adapter and calibrated readout, BF16 on NVIDIA H100 via Modal). Text only; image rows are answered from their text rendering."
+      "notes": "27B dense decision model (prism-decider-27b-1.0, BF16 on NVIDIA H100 via Modal). Text only; image rows are answered from their text rendering."
     },
     {
       "id": "inevitable-senatus-council",
