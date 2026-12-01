@@ -666,6 +666,28 @@
       "completed_at": "2026-10-09T12:38:31.114352+00:00"
     },
     {
+      "model_id": "the-augur-31b",
+      "label": "Inevitable: The Augur 31B",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/augur-31b",
+      "accuracy": 0.9169000933706816,
+      "wilson95": [
+        0.8988405893383454,
+        0.9319795054551573
+      ],
+      "correct": 982,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 724.2459999979474,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T06:46:41.777630+00:00"
+    },
+    {
       "model_id": "quyet-1.2-large",
       "label": "Quyet 1.2 Large",
       "vendor": "Quyet",
@@ -730,6 +752,28 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-26T08:53:22.009883+00:00"
+    },
+    {
+      "model_id": "the-censor-31b",
+      "label": "Inevitable: The Censor 31B",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/censor-31b",
+      "accuracy": 0.9122315592903828,
+      "wilson95": [
+        0.8937778500545539,
+        0.9277385482686968
+      ],
+      "correct": 977,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 1282.3832499561831,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-01T06:49:47.756848+00:00"
     },
     {
       "model_id": "sieve-31b-v3",

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-augur-31b",
+    "label": "Inevitable: The Augur 31B",
+    "short_label": "The Augur",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#0284c7",
+    "vision": false,
+    "api_model": "inevitable/augur-31b",
+    "resolved_models": [
+      "inevitable-messis-31B-1.2"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "53d9c7d84b0da36d65203f85ea2197b2f3ca3ec4",
+    "git_dirty": false,
+    "git_commits": [
+      "53d9c7d84b0da36d65203f85ea2197b2f3ca3ec4"
+    ]
+  },
+  "run": {
+    "run_id": "the-augur-31b-bench-v4-122d61ba",
+    "status": "completed",
+    "created_at": "2026-12-01T06:41:45.256375+00:00",
+    "completed_at": "2026-12-01T06:46:41.777630+00:00",
+    "published_at": "2026-12-01T06:50:09.178105+00:00",
+    "executions": 2,
+    "jobs": 3,
+    "timeout_seconds": 180,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-ce248c0e7c01",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.3524999851360917,
+      "tcp_connect_ms": 114.7862920188345,
+      "tls_handshake_ms": 126.44316698424518
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 982,
+    "accuracy": 0.9169000933706816,
+    "wilson95": [
+      0.8988405893383454,
+      0.9319795054551573
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": 1991032,
+    "output_tokens": 0,
+    "latency_p50_ms": 724.2459999979474,
+    "server_time_p50_ms_estimate": 365.8777489908971
+  }
+}
