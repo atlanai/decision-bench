@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "inevitable-senatus-council",
+    "label": "Inevitable: Senatus Council (MoE)",
+    "short_label": "Senatus Council",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#1e3a8a",
+    "vision": false,
+    "api_model": "inevitable/senatus-council",
+    "resolved_models": [
+      "inevitable/senatus-council"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "82507fade613ddebfb7759301e4f2de5b2e7a68c",
+    "git_dirty": false,
+    "git_commits": [
+      "82507fade613ddebfb7759301e4f2de5b2e7a68c"
+    ]
+  },
+  "run": {
+    "run_id": "inevitable-senatus-council-bench-v4-107add7b",
+    "status": "completed",
+    "created_at": "2026-12-01T07:19:12.619593+00:00",
+    "completed_at": "2026-12-01T07:28:40.476119+00:00",
+    "published_at": "2026-12-01T07:28:54.156829+00:00",
+    "executions": 2,
+    "jobs": 3,
+    "timeout_seconds": 180,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-b4f69c7ad439",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.3996250238269567,
+      "tcp_connect_ms": 81.83054102119058,
+      "tls_handshake_ms": 102.86749998340383
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 989,
+    "accuracy": 0.9234360410831,
+    "wilson95": [
+      0.9059543320901291,
+      0.9378909377617264
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_p50_ms": 946.9285830273293,
+    "server_time_p50_ms_estimate": null
+  }
+}

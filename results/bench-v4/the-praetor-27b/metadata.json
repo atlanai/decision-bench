@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-praetor-27b",
+    "label": "Inevitable: The Praetor 27B",
+    "short_label": "The Praetor",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#d97706",
+    "vision": false,
+    "api_model": "inevitable/praetor-27b",
+    "resolved_models": [
+      "inevitable-praetor-27b"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "82507fade613ddebfb7759301e4f2de5b2e7a68c",
+    "git_dirty": false,
+    "git_commits": [
+      "82507fade613ddebfb7759301e4f2de5b2e7a68c"
+    ]
+  },
+  "run": {
+    "run_id": "the-praetor-27b-bench-v4-9a19816e",
+    "status": "completed",
+    "created_at": "2026-12-01T07:14:42.980113+00:00",
+    "completed_at": "2026-12-01T07:19:12.466026+00:00",
+    "published_at": "2026-12-01T07:28:53.036657+00:00",
+    "executions": 2,
+    "jobs": 3,
+    "timeout_seconds": 180,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-b63784af7881",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.2649579914286733,
+      "tcp_connect_ms": 80.42850001947954,
+      "tls_handshake_ms": 95.4815829754807
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 974,
+    "accuracy": 0.9094304388422035,
+    "wilson95": [
+      0.8907470748358693,
+      0.9251871056052302
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_p50_ms": 650.4295829799958,
+    "server_time_p50_ms_estimate": 391.8260419741273
+  }
+}
