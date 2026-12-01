@@ -1134,6 +1134,18 @@
       "color": "#1e3a8a",
       "request": {},
       "notes": "89B tripartite consensus ensemble averaging live /v1/systemone probability distributions in parallel from The Praetor 27B, The Augur 31B, and The Censor 31B on Modal H100s with pairwise epistemic tension flagging (tau > 0.18). Text only; image rows are answered from their text rendering."
+    },
+    {
+      "id": "inevitable-senatus-council-v1-1",
+      "label": "Inevitable: Senatus Council v1.1 (Multimodal MoE)",
+      "short_label": "Senatus Council v1.1",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/senatus-council-v1-1",
+      "vision": true,
+      "color": "#312e81",
+      "request": {},
+      "notes": "Multimodal decision router combining live Senatus Council v1.0 (Praetor 27B + Augur 31B + Censor 31B tripartite consensus on text-only rows) with a self-hosted Apache-2.0 mukaddamzaid/amos-1-large (Qwen3.8-27B base) vision worker on Modal H100 for all rows containing images."
     }
   ],
   "logos": {
