@@ -1088,18 +1088,6 @@
       "vision": false
     },
     {
-      "id": "inevitable-senatus-council",
-      "label": "Inevitable: Senatus Council (MoE)",
-      "short_label": "Senatus Council",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "model": "inevitable/senatus-council",
-      "vision": true,
-      "color": "#1e3a8a",
-      "request": {},
-      "notes": "89B Tripartite Mixture of Experts combining Praetor 27B, Augur 31B, and Censor 31B. Single-pass non-causal decision model with calibrated probabilities and verbatim OCC SR 11-7 receipts. Hosted on dedicated NVIDIA L40S/H100 clusters."
-    },
-    {
       "id": "the-augur-31b",
       "label": "Inevitable: The Augur 31B",
       "short_label": "The Augur",
@@ -1109,7 +1097,7 @@
       "vision": false,
       "color": "#0284c7",
       "request": {},
-      "notes": "31B non-causal probabilistic forecasting and risk evaluation magistrate with joint view calibration."
+      "notes": "31B dense non-causal decision model (prism-decision-31B-1.2, FP8 on NVIDIA H100 via Modal) using reversed-view marginalization. Text only; image rows are answered from their text rendering."
     },
     {
       "id": "the-censor-31b",
@@ -1121,43 +1109,7 @@
       "vision": false,
       "color": "#b91c1c",
       "request": {},
-      "notes": "31B non-causal compliance gating and indenture verification magistrate."
-    },
-    {
-      "id": "the-praetor-27b",
-      "label": "Inevitable: The Praetor 27B",
-      "short_label": "The Praetor",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "model": "inevitable/praetor-27b",
-      "vision": true,
-      "color": "#d97706",
-      "request": {},
-      "notes": "27B high-throughput structured governance and tool routing magistrate."
-    },
-    {
-      "id": "the-tribune-31b",
-      "label": "Inevitable: The Tribune 31B",
-      "short_label": "The Tribune",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "model": "inevitable/tribune-31b",
-      "vision": false,
-      "color": "#4338ca",
-      "request": {},
-      "notes": "31B dense causal mechanism transformer and signed-logit decision model with block-bidirectional attention and bilateral reversed-view marginalization. Zero output tokens."
-    },
-    {
-      "id": "inevitable-senatus-council-v1-1",
-      "label": "Inevitable: Senatus Council v1.1 (MoE)",
-      "short_label": "Senatus Council v1.1",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "model": "inevitable/senatus-council-v1.1",
-      "vision": true,
-      "color": "#312e81",
-      "request": {},
-      "notes": "Multimodal Mixture-of-Experts Decision Council routing interventional covenants to The Tribune and visual state verification to an integrated visual decision magistrate. Zero output tokens."
+      "notes": "31B dense non-causal decision model (inevitable-decision-31b-2.0: Bison-1 base + Stage-8 LoRA merged, FP8 on NVIDIA H100 via Modal). Text only; image rows are answered from their text rendering."
     }
   ],
   "logos": {

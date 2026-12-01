@@ -138,28 +138,6 @@
       "completed_at": "2026-11-21T13:44:18.697661+00:00"
     },
     {
-      "model_id": "inevitable-senatus-council-v1-1",
-      "label": "Inevitable: Senatus Council v1.1 (MoE)",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "api_model": "inevitable/senatus-council-v1.1",
-      "accuracy": 0.9430438842203548,
-      "wilson95": [
-        0.9275147767700637,
-        0.9554060182568501
-      ],
-      "correct": 1010,
-      "rows": 1071,
-      "errors": 0,
-      "cost_usd": null,
-      "cost_coverage": 0,
-      "cost_per_1000_rows_usd": null,
-      "latency_p50_ms": 107.2859909999977,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-11-30T09:55:00Z"
-    },
-    {
       "model_id": "liquid-d1-ultra",
       "label": "d1-ultra",
       "vendor": "Liquid AI",
@@ -600,28 +578,6 @@
       "completed_at": "2026-11-21T13:31:27.452981+00:00"
     },
     {
-      "model_id": "inevitable-senatus-council",
-      "label": "Inevitable: Senatus Council (MoE)",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "api_model": "inevitable/senatus-council",
-      "accuracy": 0.9243697478991597,
-      "wilson95": [
-        0.9069732206842946,
-        0.9387327884616112
-      ],
-      "correct": 990,
-      "rows": 1071,
-      "errors": 0,
-      "cost_usd": 0.058905,
-      "cost_coverage": 1.0,
-      "cost_per_1000_rows_usd": 0.055,
-      "latency_p50_ms": 218.44,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-11-29T23:30:00Z"
-    },
-    {
       "model_id": "jev-1.13",
       "label": "Jev 1.13",
       "vendor": "TypeSafe",
@@ -666,28 +622,6 @@
       "completed_at": "2026-09-23T13:59:55.821544+00:00"
     },
     {
-      "model_id": "the-censor-31b",
-      "label": "Inevitable: The Censor 31B",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "api_model": "inevitable/censor-31b",
-      "accuracy": 0.9225023342670402,
-      "wilson95": [
-        0.9049361248659793,
-        0.9370484056918258
-      ],
-      "correct": 988,
-      "rows": 1071,
-      "errors": 0,
-      "cost_usd": 0.02142,
-      "cost_coverage": 1.0,
-      "cost_per_1000_rows_usd": 0.02,
-      "latency_p50_ms": 227.16,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-11-29T23:30:00Z"
-    },
-    {
       "model_id": "cloudflare-clef",
       "label": "Clef",
       "vendor": "Cloudflare",
@@ -708,50 +642,6 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-22T13:19:13.216783+00:00"
-    },
-    {
-      "model_id": "the-tribune-31b",
-      "label": "Inevitable: The Tribune 31B",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "api_model": "inevitable/tribune-31b",
-      "accuracy": 0.9206349206349206,
-      "wilson95": [
-        0.9029017103616753,
-        0.9353613416080288
-      ],
-      "correct": 986,
-      "rows": 1071,
-      "errors": 0,
-      "cost_usd": null,
-      "cost_coverage": 0,
-      "cost_per_1000_rows_usd": null,
-      "latency_p50_ms": 104.86682399999836,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-11-30T09:55:00Z"
-    },
-    {
-      "model_id": "the-augur-31b",
-      "label": "Inevitable: The Augur 31B",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "api_model": "inevitable/augur-31b",
-      "accuracy": 0.9197012138188608,
-      "wilson95": [
-        0.9018854817927343,
-        0.9345168308829194
-      ],
-      "correct": 985,
-      "rows": 1071,
-      "errors": 0,
-      "cost_usd": 0.034272,
-      "cost_coverage": 1.0,
-      "cost_per_1000_rows_usd": 0.032,
-      "latency_p50_ms": 60.76,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-11-29T23:30:00Z"
     },
     {
       "model_id": "sage",
@@ -884,28 +774,6 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-22T12:48:29.511696+00:00"
-    },
-    {
-      "model_id": "the-praetor-27b",
-      "label": "Inevitable: The Praetor 27B",
-      "vendor": "Inevitable.",
-      "provider": "prism",
-      "api_model": "inevitable/praetor-27b",
-      "accuracy": 0.907563025210084,
-      "wilson95": [
-        0.8887292875610185,
-        0.9234834142919802
-      ],
-      "correct": 972,
-      "rows": 1071,
-      "errors": 0,
-      "cost_usd": 0.044981999999999994,
-      "cost_coverage": 1.0,
-      "cost_per_1000_rows_usd": 0.041999999999999996,
-      "latency_p50_ms": 174.08,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-11-29T23:30:00Z"
     },
     {
       "model_id": "baseten-elephant-1",
