@@ -1100,6 +1100,18 @@
       "notes": "31B dense non-causal multimodal decision model (FP8 on Modal) using bilateral reversed-view marginalization. Native text and image evidence."
     },
     {
+      "id": "the-augur-causal",
+      "label": "Inevitable: The Augur Causal",
+      "short_label": "The Augur Causal",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/augur-causal",
+      "vision": true,
+      "color": "#059669",
+      "request": {},
+      "notes": "Two-stage Pearlian causal interventional pipeline (27B causal DAG variable extraction ingress -> The Augur 31B bilateral reversed-view marginalization, FP8). Native text and image evidence."
+    },
+    {
       "id": "the-censor-31b",
       "label": "Inevitable: The Censor 31B",
       "short_label": "The Censor",
@@ -1134,6 +1146,18 @@
       "color": "#1e3a8a",
       "request": {},
       "notes": "89B multimodal tripartite consensus ensemble combining live /v1/systemone probability distributions in parallel from The Praetor 27B, The Augur 31B, and The Censor 31B (FP8 on Modal) via equal-weight log-odds pooling (Log-Pool) with pairwise epistemic tension flagging (tau > 0.18). Native text and image evidence."
+    },
+    {
+      "id": "inevitable-senatus-causal",
+      "label": "Inevitable: Senatus Council Causal",
+      "short_label": "Senatus Causal",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "model": "inevitable/senatus-causal",
+      "vision": true,
+      "color": "#047857",
+      "request": {},
+      "notes": "116B two-stage multimodal causal consensus ensemble pairing 27B causal DAG variable extraction ingress with tripartite Equal Log-Pool consensus (The Praetor 27B + The Censor 31B + The Augur 31B bilateral reversed-view marginalization, FP8) and pairwise epistemic tension flagging (tau > 0.18). Native text and image evidence."
     }
   ],
   "logos": {

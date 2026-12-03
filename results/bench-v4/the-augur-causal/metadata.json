@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-augur-causal",
+    "label": "Inevitable: The Augur Causal",
+    "short_label": "The Augur Causal",
+    "vendor": "Inevitable.",
+    "provider": "prism",
+    "color": "#059669",
+    "vision": true,
+    "api_model": "inevitable/augur-causal",
+    "resolved_models": [
+      "inevitable/augur-causal"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "6b63e7a6e21e873f2fc46d9e3eea651ee3a036a7",
+    "git_dirty": false,
+    "git_commits": [
+      "6b63e7a6e21e873f2fc46d9e3eea651ee3a036a7"
+    ]
+  },
+  "run": {
+    "run_id": "the-augur-causal-2stage-mm-bench-v4",
+    "status": "completed",
+    "created_at": "2026-12-03T04:34:35.626473+00:00",
+    "completed_at": "2026-12-03T04:34:35.626473+00:00",
+    "published_at": "2026-12-03T04:34:35.905381+00:00",
+    "executions": 1,
+    "jobs": 1,
+    "timeout_seconds": 240,
+    "max_attempts": 2,
+    "endpoint_id": null,
+    "platform": {
+      "os": "Linux",
+      "python": "3.12"
+    },
+    "network_baseline": null
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 1018,
+    "accuracy": 0.9505135387488328,
+    "wilson95": [
+      0.9358377516353866,
+      0.9619689577439303
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": null,
+    "output_tokens": 0,
+    "latency_p50_ms": 487.43,
+    "server_time_p50_ms_estimate": null
+  }
+}

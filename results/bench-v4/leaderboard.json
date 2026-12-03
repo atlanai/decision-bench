@@ -6,6 +6,50 @@
   "note": "Sorted by accuracy. The site ranks each model with a 95% range of places from paired row comparisons.",
   "models": [
     {
+      "model_id": "inevitable-senatus-causal",
+      "label": "Inevitable: Senatus Council Causal",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/senatus-causal",
+      "accuracy": 0.9505135387488328,
+      "wilson95": [
+        0.9358377516353866,
+        0.9619689577439303
+      ],
+      "correct": 1018,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 1338.35,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-03T04:34:37.018767+00:00"
+    },
+    {
+      "model_id": "the-augur-causal",
+      "label": "Inevitable: The Augur Causal",
+      "vendor": "Inevitable.",
+      "provider": "prism",
+      "api_model": "inevitable/augur-causal",
+      "accuracy": 0.9505135387488328,
+      "wilson95": [
+        0.9358377516353866,
+        0.9619689577439303
+      ],
+      "correct": 1018,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 487.43,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-03T04:34:35.626473+00:00"
+    },
+    {
       "model_id": "microsoft-decision-1.1",
       "label": "Microsoft-Decision-1.1",
       "vendor": "Microsoft",
