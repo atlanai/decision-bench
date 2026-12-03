@@ -8,7 +8,7 @@ import re
 
 from . import corpus
 
-PROVIDERS = {"bielik-one", "openai-compatible", "openrouter-decisions", "typesafe", "kev", "sieve", "prism", "quyet", "sarvam", "drex", "djev", "sage", "tev1", "laya", "claude-cli", "codex-cli"}
+PROVIDERS = {"bielik-one", "openai-compatible", "openrouter-decisions", "typesafe", "kev", "sieve", "prism", "quyet", "sarvam", "inevitable", "drex", "djev", "sage", "tev1", "laya", "claude-cli", "codex-cli"}
 MODEL_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 REQUEST_KEYS = {
     "bielik-one": {"read_twice", "read_twice_max_input_tokens", "permutations", "questions_before_state", "reasoning", "temperature"},
@@ -21,6 +21,7 @@ REQUEST_KEYS = {
     "prism": set(),
     "quyet": set(),
     "sarvam": set(),
+    "inevitable": {"view"},
     "drex": set(),
     "djev": set(),
     "sage": set(),
@@ -75,6 +76,8 @@ def _check_model(m):
         raise ConfigError(f"{where}: token_limit_field must be max_tokens or max_completion_tokens")
     if request.get("json_wrapper_policy", "allow_single_code_fence") not in ("allow_single_code_fence", "strict"):
         raise ConfigError(f"{where}: json_wrapper_policy must be allow_single_code_fence or strict")
+    if request.get("view", "joint") not in ("joint", "reversed"):
+        raise ConfigError(f"{where}: view must be joint or reversed")
     for key in ("image_min_side", "image_max_side"):
         if key in request and (type(request[key]) is not int or request[key] < 1):
             raise ConfigError(f"{where}: {key} must be a positive whole number of pixels")
