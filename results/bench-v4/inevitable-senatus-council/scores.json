@@ -12,8 +12,8 @@
       0.9586964917955982
     ],
     "errors": 0,
-    "macro_category_accuracy": 0.947783146398902,
-    "macro_task_f1": 0.9442506256405362
+    "macro_category_accuracy": 0.9472059458217015,
+    "macro_task_f1": 0.9442918895657346
   },
   "by_category": [
     {
@@ -31,22 +31,22 @@
       "id": "commerce",
       "name": "Sales & commerce",
       "rows": 90,
-      "correct": 87,
-      "accuracy": 0.9666666666666667,
+      "correct": 85,
+      "accuracy": 0.9444444444444444,
       "wilson95": [
-        0.9065255864388708,
-        0.9885998163675604
+        0.8764610019095158,
+        0.9760393817156567
       ]
     },
     {
       "id": "data",
       "name": "Data & analytics",
       "rows": 126,
-      "correct": 125,
-      "accuracy": 0.9920634920634921,
+      "correct": 126,
+      "accuracy": 1.0,
       "wilson95": [
-        0.9564121255180473,
-        0.9985976710340594
+        0.9704131803674632,
+        1
       ]
     },
     {
@@ -97,11 +97,11 @@
       "id": "legal",
       "name": "Legal",
       "rows": 126,
-      "correct": 120,
-      "accuracy": 0.9523809523809523,
+      "correct": 121,
+      "accuracy": 0.9603174603174603,
       "wilson95": [
-        0.8999970658645753,
-        0.9779958116107486
+        0.9104631226702407,
+        0.9829331386204399
       ]
     },
     {
@@ -204,11 +204,11 @@
       "name": "Does this product match the query?",
       "category": "commerce",
       "rows": 30,
-      "correct": 27,
-      "accuracy": 0.9,
+      "correct": 25,
+      "accuracy": 0.8333333333333334,
       "wilson95": [
-        0.7437855868473339,
-        0.9654007400402839
+        0.6643529481431982,
+        0.9266356575964831
       ]
     },
     {
@@ -252,11 +252,11 @@
       "name": "Which cell answers the question?",
       "category": "data",
       "rows": 30,
-      "correct": 29,
-      "accuracy": 0.9666666666666667,
+      "correct": 30,
+      "accuracy": 1.0,
       "wilson95": [
-        0.8332924860304112,
-        0.9940915620051425
+        0.8864829086095221,
+        1
       ]
     },
     {
@@ -444,11 +444,11 @@
       "name": "Does the NDA say this?",
       "category": "legal",
       "rows": 33,
-      "correct": 28,
-      "accuracy": 0.8484848484848485,
+      "correct": 29,
+      "accuracy": 0.8787878787878788,
       "wilson95": [
-        0.6907978686153953,
-        0.9334964074203904
+        0.7267415674973484,
+        0.9518391673241576
       ]
     },
     {
@@ -574,31 +574,31 @@
     }
   ],
   "calibration": {
-    "brier": 0.08169546684870944,
-    "log_loss": 0.14905828179444022,
-    "ece": 0.024030776059901667,
-    "high_confidence_errors": 4
+    "brier": 0.08203599723782358,
+    "log_loss": 0.14984183505384685,
+    "ece": 0.02402590866151116,
+    "high_confidence_errors": 5
   },
   "cost": {
-    "usd": null,
-    "coverage": 0.0,
+    "usd": 0.3586545,
+    "coverage": 1.0,
     "basis": [
-      "unavailable"
+      "price_table_estimate"
     ],
-    "per_1000_rows_usd": null
+    "per_1000_rows_usd": 0.3348781512605042
   },
   "latency_ms": {
-    "p50": 1431.4968750113621,
-    "p95": 3051.5235829807352,
-    "p99": 3885.4750498314384,
-    "mean": 1650.080214051565
+    "p50": 1292.7372920094058,
+    "p95": 2393.9260835177265,
+    "p99": 3785.5872332002023,
+    "mean": 1477.77273381315
   },
   "tokens": {
-    "input": null,
-    "output": null,
+    "input": 797010,
+    "output": 0,
     "cached_input": null,
     "reasoning_output": null,
-    "coverage": 0.0
+    "coverage": 1.0
   },
   "attempts": {
     "attempts": 1071,

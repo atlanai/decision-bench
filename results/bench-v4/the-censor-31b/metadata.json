@@ -6,17 +6,23 @@
     "label": "Inevitable: The Censor 31B",
     "short_label": "The Censor",
     "vendor": "Inevitable.",
-    "provider": "prism",
+    "provider": "inevitable",
     "color": "#b91c1c",
     "vision": true,
     "api_model": "inevitable/censor-31b",
     "resolved_models": [
-      "inevitable-censor-31b"
+      "inevitable/censor-31b"
     ]
   },
   "decision_pricing": null,
   "request": {},
-  "pricing": null,
+  "pricing": {
+    "input_per_mtok": 0.14,
+    "output_per_mtok": 0,
+    "source_url": "https://docs.inevitableco.ai/pricing",
+    "as_of": "2026-12-03",
+    "note": "Published serverless input rate; output tokens are not billed."
+  },
   "prompt_version": "choice-v1",
   "corpus": {
     "version": "1.0",
@@ -25,32 +31,32 @@
   },
   "harness": {
     "version": "0.3.0",
-    "git_commit": "6aec5e9215d371d0f625f1ef17496c5f735b6911",
+    "git_commit": "4435e5ec309261d52888cbc9f0f4d6b89867c03c",
     "git_dirty": false,
     "git_commits": [
-      "6aec5e9215d371d0f625f1ef17496c5f735b6911"
+      "4435e5ec309261d52888cbc9f0f4d6b89867c03c"
     ]
   },
   "run": {
-    "run_id": "the-censor-31b-bench-v4-h100-mm",
+    "run_id": "official-v4-the-censor-31b",
     "status": "completed",
-    "created_at": "2026-12-01T19:09:51.481918+00:00",
-    "completed_at": "2026-12-01T19:13:24.617429+00:00",
-    "published_at": "2026-12-01T19:47:10.598054+00:00",
-    "executions": 2,
+    "created_at": "2026-12-03T17:09:32.153507+00:00",
+    "completed_at": "2026-12-03T17:20:45.591521+00:00",
+    "published_at": "2026-12-03T20:40:39.574247+00:00",
+    "executions": 3,
     "jobs": 2,
     "timeout_seconds": 240,
-    "max_attempts": 2,
-    "endpoint_id": "endpoint-c6c86d0b9d00",
+    "max_attempts": 6,
+    "endpoint_id": null,
     "platform": {
       "os": "Darwin",
       "python": "3.12.7"
     },
     "network_baseline": {
       "probes": 5,
-      "dns_ms": 2.6291250251233578,
-      "tcp_connect_ms": 81.89595898147672,
-      "tls_handshake_ms": 100.97562498413026
+      "dns_ms": 3.1509590335190296,
+      "tcp_connect_ms": 165.50095798447728,
+      "tls_handshake_ms": 192.37249996513128
     }
   },
   "coverage": {
@@ -62,18 +68,18 @@
     "full": true
   },
   "totals": {
-    "correct": 1001,
-    "accuracy": 0.934640522875817,
+    "correct": 1004,
+    "accuracy": 0.9374416433239963,
     "wilson95": [
-      0.9182295152893633,
-      0.947944626091097
+      0.9213163356301709,
+      0.9504400236324405
     ],
     "errors": 0,
-    "cost_usd": null,
-    "cost_coverage": 0.0,
-    "input_tokens": null,
-    "output_tokens": null,
-    "latency_p50_ms": 665.1536250137724,
-    "server_time_p50_ms_estimate": 397.75695704156533
+    "cost_usd": 0.11158140000000001,
+    "cost_coverage": 0.9981360671015843,
+    "input_tokens": 797010,
+    "output_tokens": 0,
+    "latency_p50_ms": 1177.5009169941768,
+    "server_time_p50_ms_estimate": 650.9755420265719
   }
 }

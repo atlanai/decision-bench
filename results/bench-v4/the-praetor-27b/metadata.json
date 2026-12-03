@@ -6,17 +6,23 @@
     "label": "Inevitable: The Praetor 27B",
     "short_label": "The Praetor",
     "vendor": "Inevitable.",
-    "provider": "prism",
+    "provider": "inevitable",
     "color": "#d97706",
     "vision": true,
     "api_model": "inevitable/praetor-27b",
     "resolved_models": [
-      "inevitable-praetor-27b"
+      "inevitable/praetor-27b"
     ]
   },
   "decision_pricing": null,
   "request": {},
-  "pricing": null,
+  "pricing": {
+    "input_per_mtok": 0.12,
+    "output_per_mtok": 0,
+    "source_url": "https://docs.inevitableco.ai/pricing",
+    "as_of": "2026-12-03",
+    "note": "Published serverless input rate; output tokens are not billed."
+  },
   "prompt_version": "choice-v1",
   "corpus": {
     "version": "1.0",
@@ -25,32 +31,32 @@
   },
   "harness": {
     "version": "0.3.0",
-    "git_commit": "6aec5e9215d371d0f625f1ef17496c5f735b6911",
+    "git_commit": "4435e5ec309261d52888cbc9f0f4d6b89867c03c",
     "git_dirty": false,
     "git_commits": [
-      "6aec5e9215d371d0f625f1ef17496c5f735b6911"
+      "4435e5ec309261d52888cbc9f0f4d6b89867c03c"
     ]
   },
   "run": {
-    "run_id": "the-praetor-27b-bench-v4-h100-mm",
+    "run_id": "official-v4-the-praetor-27b",
     "status": "completed",
-    "created_at": "2026-12-01T19:10:03.923862+00:00",
-    "completed_at": "2026-12-01T19:17:13.389103+00:00",
-    "published_at": "2026-12-01T19:47:11.720081+00:00",
-    "executions": 2,
+    "created_at": "2026-12-03T16:55:30.463127+00:00",
+    "completed_at": "2026-12-03T17:09:31.986437+00:00",
+    "published_at": "2026-12-03T20:40:38.419807+00:00",
+    "executions": 3,
     "jobs": 2,
     "timeout_seconds": 240,
-    "max_attempts": 2,
-    "endpoint_id": "endpoint-c91af66f279d",
+    "max_attempts": 6,
+    "endpoint_id": null,
     "platform": {
       "os": "Darwin",
       "python": "3.12.7"
     },
     "network_baseline": {
       "probes": 5,
-      "dns_ms": 1.9851250108331442,
-      "tcp_connect_ms": 80.05104097537696,
-      "tls_handshake_ms": 97.33004198642448
+      "dns_ms": 3.257625037804246,
+      "tcp_connect_ms": 63.95529198925942,
+      "tls_handshake_ms": 111.80624994449317
     }
   },
   "coverage": {
@@ -62,18 +68,18 @@
     "full": true
   },
   "totals": {
-    "correct": 996,
-    "accuracy": 0.9299719887955182,
+    "correct": 994,
+    "accuracy": 0.9281045751633987,
     "wilson95": [
-      0.9131015281811805,
-      0.9437689167290277
+      0.9110558232990097,
+      0.9420931430230978
     ],
     "errors": 0,
-    "cost_usd": null,
-    "cost_coverage": 0.0,
-    "input_tokens": null,
-    "output_tokens": null,
-    "latency_p50_ms": 946.7602919903584,
-    "server_time_p50_ms_estimate": 687.3430430423468
+    "cost_usd": 0.0956412,
+    "cost_coverage": 0.9981360671015843,
+    "input_tokens": 797010,
+    "output_tokens": 0,
+    "latency_p50_ms": 1158.6146249901503,
+    "server_time_p50_ms_estimate": 915.6401660293341
   }
 }

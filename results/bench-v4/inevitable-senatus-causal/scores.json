@@ -5,48 +5,48 @@
   "corpus_sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
   "overall": {
     "rows": 1071,
-    "correct": 1018,
-    "accuracy": 0.9505135387488328,
+    "correct": 1015,
+    "accuracy": 0.9477124183006536,
     "wilson95": [
-      0.9358377516353866,
-      0.9619689577439303
+      0.9327081255531547,
+      0.959516365944011
     ],
     "errors": 0,
-    "macro_category_accuracy": 0.952028782337328,
-    "macro_task_f1": 0.9480881377082625
+    "macro_category_accuracy": 0.9486056572214129,
+    "macro_task_f1": 0.9453321351477391
   },
   "by_category": [
     {
       "id": "agents",
       "name": "AI agents & evals",
       "rows": 154,
-      "correct": 145,
-      "accuracy": 0.9415584415584416,
+      "correct": 141,
+      "accuracy": 0.9155844155844156,
       "wilson95": [
-        0.8926706261423352,
-        0.9689526721516508
+        0.8609343535519216,
+        0.9500052213130064
       ]
     },
     {
       "id": "commerce",
       "name": "Sales & commerce",
       "rows": 90,
-      "correct": 86,
-      "accuracy": 0.9555555555555556,
+      "correct": 85,
+      "accuracy": 0.9444444444444444,
       "wilson95": [
-        0.8912298532290508,
-        0.9825830399867512
+        0.8764610019095158,
+        0.9760393817156567
       ]
     },
     {
       "id": "data",
       "name": "Data & analytics",
       "rows": 126,
-      "correct": 126,
-      "accuracy": 1.0,
+      "correct": 125,
+      "accuracy": 0.9920634920634921,
       "wilson95": [
-        0.9704131803674632,
-        1
+        0.9564121255180473,
+        0.9985976710340594
       ]
     },
     {
@@ -64,22 +64,22 @@
       "id": "documents",
       "name": "Documents & meetings",
       "rows": 87,
-      "correct": 75,
-      "accuracy": 0.8620689655172413,
+      "correct": 76,
+      "accuracy": 0.8735632183908046,
       "wilson95": [
-        0.7742118537134604,
-        0.9193030117226393
+        0.7876199981340796,
+        0.9279112122364997
       ]
     },
     {
       "id": "engineering",
       "name": "Engineering",
       "rows": 150,
-      "correct": 141,
-      "accuracy": 0.94,
+      "correct": 143,
+      "accuracy": 0.9533333333333334,
       "wilson95": [
-        0.8899090795570952,
-        0.9681163179946721
+        0.9068124260764263,
+        0.9772137410981221
       ]
     },
     {
@@ -97,33 +97,33 @@
       "id": "legal",
       "name": "Legal",
       "rows": 126,
-      "correct": 119,
-      "accuracy": 0.9444444444444444,
+      "correct": 121,
+      "accuracy": 0.9603174603174603,
       "wilson95": [
-        0.8897579028885562,
-        0.972831590771411
+        0.9104631226702407,
+        0.9829331386204399
       ]
     },
     {
       "id": "product",
       "name": "Product management",
       "rows": 60,
-      "correct": 53,
-      "accuracy": 0.8833333333333333,
+      "correct": 52,
+      "accuracy": 0.8666666666666667,
       "wilson95": [
-        0.7782097940014187,
-        0.9423235259654995
+        0.7583460540992789,
+        0.9308597302169036
       ]
     },
     {
       "id": "safety",
       "name": "Trust & safety",
       "rows": 60,
-      "correct": 60,
-      "accuracy": 1.0,
+      "correct": 59,
+      "accuracy": 0.9833333333333333,
       "wilson95": [
-        0.9398260695220669,
-        0.9999999999999999
+        0.9114466177322051,
+        0.9970519161391262
       ]
     },
     {
@@ -168,11 +168,11 @@
       "name": "Did the agent complete the task?",
       "category": "agents",
       "rows": 30,
-      "correct": 29,
-      "accuracy": 0.9666666666666667,
+      "correct": 26,
+      "accuracy": 0.8666666666666667,
       "wilson95": [
-        0.8332924860304112,
-        0.9940915620051425
+        0.7031831605558306,
+        0.9469043057578189
       ]
     },
     {
@@ -180,11 +180,11 @@
       "name": "Is the answer backed by sources?",
       "category": "agents",
       "rows": 30,
-      "correct": 23,
-      "accuracy": 0.7666666666666667,
+      "correct": 22,
+      "accuracy": 0.7333333333333333,
       "wilson95": [
-        0.5907132766967574,
-        0.8820776078949878
+        0.5555169795568831,
+        0.8581750444608938
       ]
     },
     {
@@ -204,11 +204,11 @@
       "name": "Does this product match the query?",
       "category": "commerce",
       "rows": 30,
-      "correct": 26,
-      "accuracy": 0.8666666666666667,
+      "correct": 25,
+      "accuracy": 0.8333333333333334,
       "wilson95": [
-        0.7031831605558306,
-        0.9469043057578189
+        0.6643529481431982,
+        0.9266356575964831
       ]
     },
     {
@@ -276,11 +276,11 @@
       "name": "What does this column hold?",
       "category": "data",
       "rows": 34,
-      "correct": 34,
-      "accuracy": 1.0,
+      "correct": 33,
+      "accuracy": 0.9705882352941176,
       "wilson95": [
-        0.8984820937803899,
-        1
+        0.8508409778365519,
+        0.9947892280744034
       ]
     },
     {
@@ -300,11 +300,11 @@
       "name": "Decision, action item, or neither?",
       "category": "documents",
       "rows": 30,
-      "correct": 20,
-      "accuracy": 0.6666666666666666,
+      "correct": 21,
+      "accuracy": 0.7,
       "wilson95": [
-        0.48779725813830266,
-        0.807697044731538
+        0.5212387898833981,
+        0.8333543735604105
       ]
     },
     {
@@ -348,11 +348,11 @@
       "name": "What kind of change is this?",
       "category": "engineering",
       "rows": 30,
-      "correct": 25,
-      "accuracy": 0.8333333333333334,
+      "correct": 26,
+      "accuracy": 0.8666666666666667,
       "wilson95": [
-        0.6643529481431982,
-        0.9266356575964831
+        0.7031831605558306,
+        0.9469043057578189
       ]
     },
     {
@@ -360,11 +360,11 @@
       "name": "Which weakness class is this?",
       "category": "engineering",
       "rows": 30,
-      "correct": 29,
-      "accuracy": 0.9666666666666667,
+      "correct": 28,
+      "accuracy": 0.9333333333333333,
       "wilson95": [
-        0.8332924860304112,
-        0.9940915620051425
+        0.7867618227892791,
+        0.9815233646723066
       ]
     },
     {
@@ -372,11 +372,11 @@
       "name": "Live secret or placeholder?",
       "category": "engineering",
       "rows": 30,
-      "correct": 27,
-      "accuracy": 0.9,
+      "correct": 29,
+      "accuracy": 0.9666666666666667,
       "wilson95": [
-        0.7437855868473339,
-        0.9654007400402839
+        0.8332924860304112,
+        0.9940915620051425
       ]
     },
     {
@@ -444,11 +444,11 @@
       "name": "Does the NDA say this?",
       "category": "legal",
       "rows": 33,
-      "correct": 27,
-      "accuracy": 0.8181818181818182,
+      "correct": 28,
+      "accuracy": 0.8484848484848485,
       "wilson95": [
-        0.656114329507048,
-        0.9138934877430174
+        0.6907978686153953,
+        0.9334964074203904
       ]
     },
     {
@@ -468,11 +468,11 @@
       "name": "Is this term unfair, and how?",
       "category": "legal",
       "rows": 33,
-      "correct": 32,
-      "accuracy": 0.9696969696969697,
+      "correct": 33,
+      "accuracy": 1.0,
       "wilson95": [
-        0.8468093832683193,
-        0.9946307279103482
+        0.8957265699643882,
+        1
       ]
     },
     {
@@ -492,11 +492,11 @@
       "name": "Which headline won?",
       "category": "product",
       "rows": 30,
-      "correct": 23,
-      "accuracy": 0.7666666666666667,
+      "correct": 22,
+      "accuracy": 0.7333333333333333,
       "wilson95": [
-        0.5907132766967574,
-        0.8820776078949878
+        0.5555169795568831,
+        0.8581750444608938
       ]
     },
     {
@@ -516,11 +516,11 @@
       "name": "Attack on the assistant",
       "category": "safety",
       "rows": 30,
-      "correct": 30,
-      "accuracy": 1.0,
+      "correct": 29,
+      "accuracy": 0.9666666666666667,
       "wilson95": [
-        0.8864829086095221,
-        1
+        0.8332924860304112,
+        0.9940915620051425
       ]
     },
     {
@@ -565,45 +565,46 @@
       "id": "real",
       "name": "real",
       "rows": 1071,
-      "correct": 1018,
-      "accuracy": 0.9505135387488328,
+      "correct": 1015,
+      "accuracy": 0.9477124183006536,
       "wilson95": [
-        0.9358377516353866,
-        0.9619689577439303
+        0.9327081255531547,
+        0.959516365944011
       ]
     }
   ],
   "calibration": {
-    "brier": 0.07973000105573416,
-    "log_loss": 0.14698027173737863,
-    "ece": 0.02598080668489204,
-    "high_confidence_errors": 8
+    "brier": 0.08220277191265088,
+    "log_loss": 0.14885395746513544,
+    "ece": 0.02389575611036927,
+    "high_confidence_errors": 6
   },
   "cost": {
-    "usd": null,
-    "coverage": 0.0,
+    "usd": 0.9962625,
+    "coverage": 0.9990671641791045,
     "basis": [
+      "price_table_estimate",
       "unavailable"
     ],
-    "per_1000_rows_usd": null
+    "per_1000_rows_usd": 0.9302170868347339
   },
   "latency_ms": {
-    "p50": 1338.35,
-    "p95": 2580.9700000000003,
-    "p99": 4440.4009999999935,
-    "mean": 1564.1255088702146
+    "p50": 18026.80800005328,
+    "p95": 21349.845020507928,
+    "p99": 33845.40475897955,
+    "mean": 18389.20064149331
   },
   "tokens": {
-    "input": null,
+    "input": 797010,
     "output": 0,
     "cached_input": null,
     "reasoning_output": null,
-    "coverage": 0.0
+    "coverage": 0.9990671641791045
   },
   "attempts": {
-    "attempts": 1071,
-    "retries": 0,
-    "attempt_errors": 0,
+    "attempts": 1072,
+    "retries": 1,
+    "attempt_errors": 1,
     "incomplete_attempts": 0
   }
 }

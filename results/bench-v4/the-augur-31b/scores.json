@@ -574,36 +574,36 @@
     }
   ],
   "calibration": {
-    "brier": 0.08325698590993891,
-    "log_loss": 0.14766717196546383,
-    "ece": 0.00659102685170484,
+    "brier": 0.08327521905462613,
+    "log_loss": 0.14772803248083943,
+    "ece": 0.006646534958483255,
     "high_confidence_errors": 11
   },
   "cost": {
-    "usd": null,
-    "coverage": 0.0,
+    "usd": 0.1275216,
+    "coverage": 1.0,
     "basis": [
-      "unavailable"
+      "price_table_estimate"
     ],
-    "per_1000_rows_usd": null
+    "per_1000_rows_usd": 0.11906778711484595
   },
   "latency_ms": {
-    "p50": 601.4557500020601,
-    "p95": 2016.6012915142346,
-    "p99": 3478.2030167931216,
-    "mean": 1228.0253847343233
+    "p50": 727.9272910673171,
+    "p95": 1356.526916497387,
+    "p99": 1714.4568169489496,
+    "mean": 820.3195644619533
   },
   "tokens": {
-    "input": 2121240,
+    "input": 797010,
     "output": 0,
     "cached_input": null,
     "reasoning_output": null,
-    "coverage": 0.9962790697674418
+    "coverage": 1.0
   },
   "attempts": {
-    "attempts": 1075,
-    "retries": 4,
-    "attempt_errors": 4,
+    "attempts": 1071,
+    "retries": 0,
+    "attempt_errors": 0,
     "incomplete_attempts": 0
   }
 }

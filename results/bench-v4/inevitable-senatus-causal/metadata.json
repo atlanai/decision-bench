@@ -6,7 +6,7 @@
     "label": "Inevitable: Senatus Council Causal",
     "short_label": "Senatus Causal",
     "vendor": "Inevitable.",
-    "provider": "prism",
+    "provider": "inevitable",
     "color": "#047857",
     "vision": true,
     "api_model": "inevitable/senatus-causal",
@@ -16,7 +16,13 @@
   },
   "decision_pricing": null,
   "request": {},
-  "pricing": null,
+  "pricing": {
+    "input_per_mtok": 1.25,
+    "output_per_mtok": 0,
+    "source_url": "https://docs.inevitableco.ai/pricing",
+    "as_of": "2026-12-03",
+    "note": "Published serverless input rate including Stage-1 causal DAG ingress and 3-way consensus; output tokens are not billed."
+  },
   "prompt_version": "choice-v1",
   "corpus": {
     "version": "1.0",
@@ -25,28 +31,33 @@
   },
   "harness": {
     "version": "0.3.0",
-    "git_commit": "6b63e7a6e21e873f2fc46d9e3eea651ee3a036a7",
+    "git_commit": "4435e5ec309261d52888cbc9f0f4d6b89867c03c",
     "git_dirty": false,
     "git_commits": [
-      "6b63e7a6e21e873f2fc46d9e3eea651ee3a036a7"
+      "4435e5ec309261d52888cbc9f0f4d6b89867c03c"
     ]
   },
   "run": {
-    "run_id": "inevitable-senatus-causal-2stage-mm-bench-v4",
+    "run_id": "official-v4-inevitable-senatus-causal",
     "status": "completed",
-    "created_at": "2026-12-03T04:34:37.018767+00:00",
-    "completed_at": "2026-12-03T04:34:37.018767+00:00",
-    "published_at": "2026-12-03T04:34:37.293740+00:00",
+    "created_at": "2026-12-03T19:52:58.208254+00:00",
+    "completed_at": "2026-12-03T20:34:09.357656+00:00",
+    "published_at": "2026-12-03T20:40:43.831850+00:00",
     "executions": 1,
-    "jobs": 1,
-    "timeout_seconds": 240,
-    "max_attempts": 2,
+    "jobs": 8,
+    "timeout_seconds": 300,
+    "max_attempts": 6,
     "endpoint_id": null,
     "platform": {
-      "os": "Linux",
-      "python": "3.12"
+      "os": "Darwin",
+      "python": "3.12.7"
     },
-    "network_baseline": null
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.982584061101079,
+      "tcp_connect_ms": 30.391374952159822,
+      "tls_handshake_ms": 47.032417031005025
+    }
   },
   "coverage": {
     "rows_in_corpus": 1071,
@@ -57,18 +68,18 @@
     "full": true
   },
   "totals": {
-    "correct": 1018,
-    "accuracy": 0.9505135387488328,
+    "correct": 1015,
+    "accuracy": 0.9477124183006536,
     "wilson95": [
-      0.9358377516353866,
-      0.9619689577439303
+      0.9327081255531547,
+      0.959516365944011
     ],
     "errors": 0,
-    "cost_usd": null,
-    "cost_coverage": 0.0,
-    "input_tokens": null,
+    "cost_usd": 0.9962625,
+    "cost_coverage": 0.9990671641791045,
+    "input_tokens": 797010,
     "output_tokens": 0,
-    "latency_p50_ms": 1338.35,
-    "server_time_p50_ms_estimate": null
+    "latency_p50_ms": 18026.80800005328,
+    "server_time_p50_ms_estimate": 17916.010249056853
   }
 }

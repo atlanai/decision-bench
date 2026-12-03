@@ -5,37 +5,37 @@
   "corpus_sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
   "overall": {
     "rows": 1071,
-    "correct": 1001,
-    "accuracy": 0.934640522875817,
+    "correct": 1004,
+    "accuracy": 0.9374416433239963,
     "wilson95": [
-      0.9182295152893633,
-      0.947944626091097
+      0.9213163356301709,
+      0.9504400236324405
     ],
     "errors": 0,
-    "macro_category_accuracy": 0.9323974765927868,
-    "macro_task_f1": 0.9314739329911904
+    "macro_category_accuracy": 0.9345882151471616,
+    "macro_task_f1": 0.9345243178351302
   },
   "by_category": [
     {
       "id": "agents",
       "name": "AI agents & evals",
       "rows": 154,
-      "correct": 140,
-      "accuracy": 0.9090909090909091,
+      "correct": 142,
+      "accuracy": 0.922077922077922,
       "wilson95": [
-        0.8531934321432111,
-        0.9450752118644521
+        0.8687443442168858,
+        0.9548661615053065
       ]
     },
     {
       "id": "commerce",
       "name": "Sales & commerce",
       "rows": 90,
-      "correct": 83,
-      "accuracy": 0.9222222222222223,
+      "correct": 84,
+      "accuracy": 0.9333333333333333,
       "wilson95": [
-        0.8480596940416417,
-        0.9618156704022723
+        0.8620973805849326,
+        0.9690904934496107
       ]
     },
     {
@@ -168,11 +168,11 @@
       "name": "Did the agent complete the task?",
       "category": "agents",
       "rows": 30,
-      "correct": 26,
-      "accuracy": 0.8666666666666667,
+      "correct": 27,
+      "accuracy": 0.9,
       "wilson95": [
-        0.7031831605558306,
-        0.9469043057578189
+        0.7437855868473339,
+        0.9654007400402839
       ]
     },
     {
@@ -180,11 +180,11 @@
       "name": "Is the answer backed by sources?",
       "category": "agents",
       "rows": 30,
-      "correct": 21,
-      "accuracy": 0.7,
+      "correct": 22,
+      "accuracy": 0.7333333333333333,
       "wilson95": [
-        0.5212387898833981,
-        0.8333543735604105
+        0.5555169795568831,
+        0.8581750444608938
       ]
     },
     {
@@ -204,11 +204,11 @@
       "name": "Does this product match the query?",
       "category": "commerce",
       "rows": 30,
-      "correct": 23,
-      "accuracy": 0.7666666666666667,
+      "correct": 24,
+      "accuracy": 0.8,
       "wilson95": [
-        0.5907132766967574,
-        0.8820776078949878
+        0.6269395261897256,
+        0.9049502189759876
       ]
     },
     {
@@ -565,45 +565,46 @@
       "id": "real",
       "name": "real",
       "rows": 1071,
-      "correct": 1001,
-      "accuracy": 0.934640522875817,
+      "correct": 1004,
+      "accuracy": 0.9374416433239963,
       "wilson95": [
-        0.9182295152893633,
-        0.947944626091097
+        0.9213163356301709,
+        0.9504400236324405
       ]
     }
   ],
   "calibration": {
-    "brier": 0.09499869100978367,
-    "log_loss": 0.1767371760241531,
-    "ece": 0.032426404477328113,
+    "brier": 0.0957826889283324,
+    "log_loss": 0.1784603925308432,
+    "ece": 0.03246770497048214,
     "high_confidence_errors": 5
   },
   "cost": {
-    "usd": null,
-    "coverage": 0.0,
+    "usd": 0.11158140000000001,
+    "coverage": 0.9981360671015843,
     "basis": [
+      "price_table_estimate",
       "unavailable"
     ],
-    "per_1000_rows_usd": null
+    "per_1000_rows_usd": 0.10418431372549021
   },
   "latency_ms": {
-    "p50": 665.1536250137724,
-    "p95": 1302.5498330243863,
-    "p99": 2839.441003691142,
-    "mean": 789.1498690259745
+    "p50": 1177.5009169941768,
+    "p95": 1883.2251869607717,
+    "p99": 2571.568883722645,
+    "mean": 1194.868547973757
   },
   "tokens": {
-    "input": null,
-    "output": null,
+    "input": 797010,
+    "output": 0,
     "cached_input": null,
     "reasoning_output": null,
-    "coverage": 0.0
+    "coverage": 0.9981360671015843
   },
   "attempts": {
-    "attempts": 1071,
-    "retries": 0,
-    "attempt_errors": 0,
+    "attempts": 1073,
+    "retries": 2,
+    "attempt_errors": 2,
     "incomplete_attempts": 0
   }
 }
