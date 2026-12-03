@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "inevitable-senatus-council",
+    "label": "Inevitable: Senatus Council 1.2",
+    "short_label": "Senatus Council 1.2",
+    "vendor": "Inevitable.",
+    "provider": "inevitable",
+    "color": "#1e3a8a",
+    "vision": true,
+    "api_model": "inevitable/senatus-council",
+    "resolved_models": [
+      "inevitable/senatus-council"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": {
+    "input_per_mtok": 0.45,
+    "output_per_mtok": 0,
+    "source_url": "https://docs.inevitableco.ai/pricing",
+    "as_of": "2026-12-03",
+    "note": "Published serverless input rate; output tokens are not billed."
+  },
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "4435e5ec309261d52888cbc9f0f4d6b89867c03c",
+    "git_dirty": false,
+    "git_commits": [
+      "4435e5ec309261d52888cbc9f0f4d6b89867c03c"
+    ]
+  },
+  "run": {
+    "run_id": "official-v4-inevitable-senatus-council",
+    "status": "completed",
+    "created_at": "2026-12-03T17:28:07.264012+00:00",
+    "completed_at": "2026-12-03T17:41:20.657142+00:00",
+    "published_at": "2026-12-03T20:40:41.715846+00:00",
+    "executions": 3,
+    "jobs": 2,
+    "timeout_seconds": 240,
+    "max_attempts": 6,
+    "endpoint_id": null,
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.3123329738155007,
+      "tcp_connect_ms": 19.128874992020428,
+      "tls_handshake_ms": 47.1347919665277
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 1014,
+    "accuracy": 0.9467787114845938,
+    "wilson95": [
+      0.9316672604075171,
+      0.9586964917955982
+    ],
+    "errors": 0,
+    "cost_usd": 0.3586545,
+    "cost_coverage": 1.0,
+    "input_tokens": 797010,
+    "output_tokens": 0,
+    "latency_p50_ms": 1292.7372920094058,
+    "server_time_p50_ms_estimate": 1205.0324170850217
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-augur-causal",
+    "label": "Inevitable: The Augur Causal",
+    "short_label": "The Augur Causal",
+    "vendor": "Inevitable.",
+    "provider": "inevitable",
+    "color": "#059669",
+    "vision": true,
+    "api_model": "inevitable/augur-causal",
+    "resolved_models": [
+      "inevitable/augur-causal"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": {
+    "input_per_mtok": 0.75,
+    "output_per_mtok": 0,
+    "source_url": "https://docs.inevitableco.ai/pricing",
+    "as_of": "2026-12-03",
+    "note": "Published serverless input rate including Stage-1 causal DAG ingress; output tokens are not billed."
+  },
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "4435e5ec309261d52888cbc9f0f4d6b89867c03c",
+    "git_dirty": false,
+    "git_commits": [
+      "4435e5ec309261d52888cbc9f0f4d6b89867c03c"
+    ]
+  },
+  "run": {
+    "run_id": "official-v4-the-augur-causal",
+    "status": "completed",
+    "created_at": "2026-12-03T17:41:20.763346+00:00",
+    "completed_at": "2026-12-03T20:40:13.871877+00:00",
+    "published_at": "2026-12-03T20:40:42.768115+00:00",
+    "executions": 6,
+    "jobs": 8,
+    "timeout_seconds": 300,
+    "max_attempts": 6,
+    "endpoint_id": null,
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 1.540833036415279,
+      "tcp_connect_ms": 29.101666994392872,
+      "tls_handshake_ms": 51.30191601347178
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 1011,
+    "accuracy": 0.9439775910364145,
+    "wilson95": [
+      0.9285513026773219,
+      0.9562302316436423
+    ],
+    "errors": 0,
+    "cost_usd": 0.5977575,
+    "cost_coverage": 0.7207267833109018,
+    "input_tokens": 797010,
+    "output_tokens": 0,
+    "latency_p50_ms": 17955.224709003232,
+    "server_time_p50_ms_estimate": null
+  }
+}
