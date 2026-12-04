@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "inola-decider-mini-1.4.0",
+    "label": "Inola Decider Mini 1.4.0",
+    "short_label": "Decider Mini 1.4",
+    "vendor": "Inola",
+    "provider": "inola",
+    "color": "#0f766e",
+    "vision": false,
+    "api_model": "decider-mini",
+    "resolved_models": [
+      "decider-mini@1.4.0"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {
+    "version": "1.4.0"
+  },
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "f919080e710a261a97e157ade48a5803bbe54ace",
+    "git_dirty": false,
+    "git_commits": [
+      "f919080e710a261a97e157ade48a5803bbe54ace"
+    ]
+  },
+  "run": {
+    "run_id": "inola-dec4-official",
+    "status": "completed",
+    "created_at": "2026-12-04T06:14:46.300186+00:00",
+    "completed_at": "2026-12-04T06:18:03.145611+00:00",
+    "published_at": "2026-12-04T06:18:09.113567+00:00",
+    "executions": 1,
+    "jobs": 6,
+    "timeout_seconds": 90,
+    "max_attempts": 2,
+    "endpoint_id": null,
+    "platform": {
+      "os": "Darwin",
+      "python": "3.13.3"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 3.034208006283734,
+      "tcp_connect_ms": 0.47804199857637286,
+      "tls_handshake_ms": 292.60829200211447
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 912,
+    "accuracy": 0.8515406162464986,
+    "wilson95": [
+      0.828990639915668,
+      0.8715777042943068
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": 717941,
+    "output_tokens": 0,
+    "latency_p50_ms": 501.4820420037722,
+    "server_time_p50_ms_estimate": 204.88345799822127
+  }
+}
