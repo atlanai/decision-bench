@@ -8,10 +8,11 @@ import re
 
 from . import corpus
 
-PROVIDERS = {"bielik-one", "openai-compatible", "openrouter-decisions", "typesafe", "kev", "sieve", "prism", "quyet", "sarvam", "drex", "djev", "sage", "tev1", "laya", "claude-cli", "codex-cli"}
+PROVIDERS = {"bielik-one", "inola", "openai-compatible", "openrouter-decisions", "typesafe", "kev", "sieve", "prism", "quyet", "sarvam", "drex", "djev", "sage", "tev1", "laya", "claude-cli", "codex-cli"}
 MODEL_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 REQUEST_KEYS = {
     "bielik-one": {"read_twice", "read_twice_max_input_tokens", "permutations", "questions_before_state", "reasoning", "temperature"},
+    "inola": {"version"},
     "openrouter-decisions": {"image_min_side", "image_max_side", "state_as_text"},
     "openai-compatible": {"response_format", "token_limit_field", "max_output_tokens", "reasoning_effort",
                           "temperature", "json_wrapper_policy"},

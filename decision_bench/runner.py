@@ -25,7 +25,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import __version__, adapters, config, corpus, kev, openai_compat, openrouter_decisions, sage, sieve, tev1
+from . import __version__, adapters, config, corpus, inola, kev, openai_compat, openrouter_decisions, sage, sieve, tev1
 from .corpus import PROMPT_VERSION, canonical, digest, public_input, read_jsonl
 from .errors import CallError
 from .metrics import billable
@@ -60,7 +60,7 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-FIXED_ENDPOINTS = {"typesafe": adapters.TYPESAFE_URL, "djev": adapters.DJEV_URL, "sarvam": adapters.SARVAM_URL, "sage": sage.URL, "tev1": tev1.URL,
+FIXED_ENDPOINTS = {"inola": inola.URL, "typesafe": adapters.TYPESAFE_URL, "djev": adapters.DJEV_URL, "sarvam": adapters.SARVAM_URL, "sage": sage.URL, "tev1": tev1.URL,
                    "openrouter-decisions": openrouter_decisions.URL}
 
 
