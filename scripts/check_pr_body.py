@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 RESULTS_FIELDS = ("Model id", "Endpoint type", "Run dates", "Client location", "Full runs made", "Key type",
-                  "Affiliation", "Weights", "API access")
+                  "Affiliation", "Weights and access")
 MODEL_FOLDER = re.compile(r"^results/[^/]+/[^/]+/")
 HINT = re.compile(r"<!--.*?-->", re.DOTALL)
 FIELD = re.compile(r"^[ \t]*-[ \t]*([^:\n]+):[ \t]*(.*)$", re.MULTILINE)

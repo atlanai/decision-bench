@@ -32,7 +32,7 @@ Fill in `.github/PULL_REQUEST_TEMPLATE.md` and delete the sections that do not a
 `results/<suite>/<model-id>/` folder must fill in the **Results** fields. CI (`scripts/check_pr_body.py`) fails
 until it does.
 
-## Reviewing a provider or results PR
+## Reviewing a PR
 
-Use the `review-provider-pr` skill. Agents without skills read
+Use the `review-provider-pr` skill for every PR. Agents without skills read
 [.claude/skills/review-provider-pr/SKILL.md](.claude/skills/review-provider-pr/SKILL.md) and follow it.

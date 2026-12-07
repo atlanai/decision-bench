@@ -30,9 +30,7 @@
 - Full runs made: <!-- every full run you made with its correct count, and which one this PR publishes -->
 - Key type: <!-- a normal customer key, or one with special access (a dedicated deployment, higher limits). Never the key. -->
 - Affiliation: <!-- your relation to the model vendor or the provider, or "none" -->
-- Weights: <!-- "open" with a link to the published weights, or "closed" -->
-- API access: <!-- how we get a key of the kind a customer gets, to re-run the model: "I can give a key", "public
-     sign-up", "enterprise only" or "none". For open weights, "open weights". Never the key. -->
+- Weights and access: <!-- "open" with a link to the weights and their revision, or "closed" with how we get a customer key: "I can give a key", "public sign-up", "enterprise only" or "none". Never the key. -->
 - Anything unusual: <!-- retries, errors, rate limits, git_dirty: true, a model update during the run -->
 
 ## Provider
