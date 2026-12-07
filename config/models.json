@@ -1086,6 +1086,17 @@
       "request": {},
       "notes": "Sieve-31B-v4 (fine-tune of gemma-4-31B-it in two stages, a full fine-tune then a LoRA stage merged into the dense weights; bf16 weights, pinned Hub revision 464dc7f46e150407aec322634d321071ba4b433f), served with sieve-serve: it reads the state once and returns the probabilities of the option labels, with no text generation. Text only; image rows are answered from their text rendering. Run on 2x NVIDIA A100-SXM4-40GB in one node, the model's layers split over both GPUs, with the client on the same node (loopback); the latency reflects that setup.",
       "vision": false
+    },
+    {
+      "id": "minimodels-decision-one",
+      "label": "Minimodels Decision One",
+      "short_label": "Decision One",
+      "vendor": "Minimodels",
+      "provider": "laya",
+      "model": "minimodels/decision-one",
+      "color": "#eab308",
+      "vision": true,
+      "notes": "Minimodels Decision One served by its native System One server with structured state rendering and uncertainty-gated reasoning; text and image evidence (images sent as data URIs), native Choice probabilities. The harness ran on the same machine as the server (loopback), so the published median latency includes no public network time; compute is an infrastructure cost, not token pricing."
     }
   ],
   "logos": {
@@ -1102,6 +1113,7 @@
     "Levanto": "levanto.ai",
     "Liquid AI": "liquid.ai",
     "Microsoft": "microsoft.com",
+    "Minimodels": "minimodels.ai",
     "Morph": "morphllm.com",
     "Nace": "nace.ai",
     "OpenAI": "openai.com",
