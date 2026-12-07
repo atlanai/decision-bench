@@ -1,9 +1,9 @@
 ---
 name: review-provider-pr
-description: Review a Decision Bench pull request. For a PR that adds a model provider or publishes results, it reviews the adapter code, checks the published files, finds out if the model has open weights, asks the author for API access or checks the public sign-up for a closed model, re-runs the model 3 to 5 times, compares the runs row by row, checks latency against the network baseline, and posts the review as a PR comment. Other PRs get the code review and checks only. Use for any PR in the review flow, or when asked to verify or benchmark a submitted model.
+description: Review a Decision Bench pull request. For a PR that adds a model provider or publishes results, it reviews the adapter code, checks the published files, finds out if the model has open weights, asks the author for API access or checks the public sign-up for a closed model, re-runs the model 3 to 5 times, compares the runs row by row, checks latency against the network baseline, and posts the review as a PR comment. Other PRs get the code review and checks only. Use to review any pull request, or when asked to verify or benchmark a submitted model.
 ---
 
-# Review a provider or results PR
+# Review a Decision Bench PR
 
 The goal is to decide whether the submitted number is what the model gives today, through the named provider, and
 whether the code that produced it is safe to merge. Every claim in the review must come from a file, a run or a
