@@ -1,6 +1,6 @@
 """Compare a submitted results folder with our repeat runs of the same model.
 
-Step 4 of SKILL.md gives the command. Exit code 0 when the submitted correct count is inside our range
+SKILL.md gives the command. Exit code 0 when the submitted correct count is inside our range
 (max + 2 sd), 1 when it is not or when a run cannot be compared.
 """
 import argparse
