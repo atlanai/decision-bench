@@ -18,6 +18,8 @@ FILLED = {
     "Full runs made": "1 (1,003 correct), published",
     "Key type": "normal customer key",
     "Affiliation": "none",
+    "Weights": "closed",
+    "API access": "public sign-up",
 }
 
 
