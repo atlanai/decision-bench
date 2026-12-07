@@ -35,7 +35,8 @@ is empty or vague. The Results fields are the questions you would otherwise ask 
 
 If the PR does not change a provider adapter, shared provider code, `config/models.json` or a
 `results/<suite>/<model-id>/` folder, do step 2 with CONTRIBUTING.md as the rubric, run `make check`, post one
-comment with what checks out and the requested changes, and stop.
+comment with what checks out and the requested changes, and stop. If it changes only shared provider code and names
+no model, do steps 2 and 3, post (step 7), and stop.
 
 ## 2. Review the code
 
@@ -92,8 +93,9 @@ Then post the comment for this stage (step 7).
 
 ## 5. Re-run the model
 
-Ask the maintainer to write `/tmp/db-pr<n>/.env` with only the environment variable that the provider reads (the
-Provider section of the PR names it), set to a key of the same kind that a customer gets. Then:
+First check that the PR head is still the commit that you reviewed in steps 2 to 4. If it moved, do those steps
+again. Then ask the maintainer to write `/tmp/db-pr<n>/.env` with only the environment variable that the provider
+reads (the Provider section of the PR names it), set to a key of the same kind that a customer gets. Then:
 
 ```sh
 cd /tmp/db-pr<n>
@@ -120,7 +122,8 @@ python3 -m decision_bench run --model <model-id> --run-id <model-id>-pr<n>-r1 \
 
 **Pass rule.** The submitted correct count passes when it is not above our maximum plus 2 standard deviations (the
 standard deviation has a floor of 1 row). If it fails after 3 runs, make 2 more and decide on all 5. A submitted
-count far below ours is not inflation, but report it.
+count far below ours is not inflation, but report it. For a model we serve ourselves, a fail can come from our
+server: report it, but do not count it against the submitter.
 
 **Read the output.**
 

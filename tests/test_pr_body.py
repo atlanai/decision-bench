@@ -77,6 +77,12 @@ class PullRequestBody(unittest.TestCase):
         self.assertIn("Client location", out.stdout)
         self.assertNotIn("Affiliation", out.stdout)
 
+    def test_weights_and_access_with_only_open_or_closed_fails(self):
+        for bare in ("closed", "Open", "closed."):
+            out = check("results/bench-v4/example-model/metadata.json", filled_template(**{"Weights and access": bare}))
+            self.assertEqual(out.returncode, 1, bare)
+            self.assertIn("Weights and access", out.stdout)
+
     def test_results_pr_with_no_description_fails_and_names_the_fields(self):
         out = check("results/bench-v4/example-model/predictions.jsonl", None)
         self.assertEqual(out.returncode, 1)

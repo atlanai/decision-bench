@@ -20,7 +20,7 @@ def missing_fields(body, changed_files):
     if not any(MODEL_FOLDER.match(f) for f in changed_files):
         return []
     values = {name.strip(): value.strip() for name, value in FIELD.findall(HINT.sub("", body or ""))}
-    return [f for f in RESULTS_FIELDS if not values.get(f)]
+    return [f for f in RESULTS_FIELDS if values.get(f, "").lower().strip(" .,") in ("", "open", "closed")]
 
 
 def main():
