@@ -54,6 +54,7 @@ class ClaudeAndCodex(unittest.TestCase):
         env = {"DECISION_BENCH_API_KEY": "harness-key", "TYPESAFE_API_KEY": "ts-key", "DJEV_API_KEY": "djev-key", "SAGE_API_KEY": "sage-key", "TOGETHER_API_KEY": "together-key",
                "LAYA_API_KEY": "laya-key", "LAYA_BASE_URL": "http://localhost:8000/v1",
                "PRISM_API_KEY": "prism-key", "PRISM_BASE_URL": "https://prism.example", "SARVAM_API_KEY": "sarvam-key",
+               "INEVITABLE_API_KEY": "inevitable-key",
                "QUYET_API_KEY": "quyet-key", "QUYET_BASE_URL": "https://quyet.example",
                "BIELIK_ONE_API_KEY": "bielik-fixture-key", "BIELIK_ONE_BASE_URL": "https://bielik.example.com/v1"}
         response = {"structured_output": ANSWER, "is_error": False, "usage": {}}
@@ -66,6 +67,7 @@ class ClaudeAndCodex(unittest.TestCase):
         self.assertNotIn("TOGETHER_API_KEY", child)
         self.assertNotIn("LAYA_API_KEY", child)
         self.assertNotIn("LAYA_BASE_URL", child)
+        self.assertNotIn("INEVITABLE_API_KEY", child)
         self.assertNotIn("PRISM_API_KEY", child)
         self.assertNotIn("PRISM_BASE_URL", child)
         self.assertNotIn("SARVAM_API_KEY", child)
@@ -198,6 +200,57 @@ class Sarvam(unittest.TestCase):
 
     def test_network_baseline_probes_the_endpoint(self):
         self.assertEqual(runner.endpoint_url(self.MODEL), "https://api.sarvam.ai/v2/systemone")
+
+
+class Inevitable(unittest.TestCase):
+    MODEL = {"id": "the-augur-31b", "provider": "inevitable", "model": "inevitable/augur-31b",
+             "request": {"view": "reversed"}}
+
+    def test_requires_key_before_a_run(self):
+        with patch.object(runner.config, "env_value", return_value=None):
+            with self.assertRaises(CallError) as cm:
+                runner.preflight(self.MODEL)
+        self.assertEqual(cm.exception.status, "auth_missing")
+
+    def test_bearer_request_to_the_hosted_endpoint(self):
+        body = json.dumps({"model": "inevitable/augur-31b", "server_ms": 487.2,
+                           "answers": {"q": {"type": "choice", "choice": "billing", "confidence": .9,
+                                             "probabilities": {"billing": .9, "technical": .1}}},
+                           "usage": {"input_tokens": 64, "output_tokens": 0}})
+        response = MagicMock(status=200)
+        response.read.return_value = body.encode()
+        response.__enter__.return_value = response
+        opener = MagicMock()
+        opener.open.return_value = response
+        with patch.object(adapters, "env_value", return_value="inevitable-test-key"), \
+                patch.object(adapters.urllib.request, "build_opener", return_value=opener):
+            out = adapters.call(self.MODEL, CASE, 10)
+        req = opener.open.call_args.args[0]
+        payload = json.loads(req.data)
+        self.assertEqual(req.full_url, "https://decisions-api.inevitableco.ai/v1/systemone")
+        self.assertEqual(req.get_header("Authorization"), "Bearer inevitable-test-key")
+        self.assertEqual(payload["model"], "inevitable/augur-31b")
+        self.assertEqual(payload["view"], "reversed")
+        self.assertEqual(out["usage"]["input_tokens"], 64)
+        self.assertEqual(out["usage"]["output_tokens"], 0)
+        self.assertEqual(out["provider_duration_ms"], 487.2)
+        self.assertNotIn("inevitable-test-key", json.dumps(out))
+
+    def test_key_is_redacted_everywhere(self):
+        with patch.object(openai_compat, "env_value", side_effect={"INEVITABLE_API_KEY": "inevitable-test-key"}.get):
+            self.assertNotIn("inevitable-test-key", openai_compat.redact("echo inevitable-test-key"))
+
+    def test_network_baseline_probes_the_endpoint(self):
+        self.assertEqual(runner.endpoint_url(self.MODEL), "https://decisions-api.inevitableco.ai/v1/systemone")
+        self.assertEqual(runner.FIXED_ENDPOINTS["inevitable"], "https://decisions-api.inevitableco.ai/v1/systemone")
+
+    def test_cloudflare_524_cold_start_is_retryable(self):
+        err = CallError("HTTP 524", status=524, retryable=False)
+        with patch.object(adapters, "env_value", return_value="inevitable-test-key"), \
+                patch.object(adapters, "systemone", side_effect=err):
+            with self.assertRaises(CallError) as cm:
+                adapters.call(self.MODEL, CASE, 10)
+        self.assertTrue(cm.exception.retryable)
 
 
 class Djev(unittest.TestCase):

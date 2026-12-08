@@ -60,7 +60,8 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-FIXED_ENDPOINTS = {"typesafe": adapters.TYPESAFE_URL, "djev": adapters.DJEV_URL, "sarvam": adapters.SARVAM_URL, "sage": sage.URL, "tev1": tev1.URL,
+FIXED_ENDPOINTS = {"typesafe": adapters.TYPESAFE_URL, "djev": adapters.DJEV_URL, "sarvam": adapters.SARVAM_URL,
+                   "inevitable": adapters.INEVITABLE_URL, "sage": sage.URL, "tev1": tev1.URL,
                    "openrouter-decisions": openrouter_decisions.URL}
 
 
@@ -147,6 +148,8 @@ def preflight(model):
         raise CallError("DJEV_API_KEY is not set; see .env.example", status="auth_missing")
     elif provider == "sarvam" and not config.env_value("SARVAM_API_KEY"):
         raise CallError("SARVAM_API_KEY is not set; see .env.example", status="auth_missing")
+    elif provider == "inevitable" and not config.env_value("INEVITABLE_API_KEY"):
+        raise CallError("INEVITABLE_API_KEY is not set; see .env.example", status="auth_missing")
     elif provider == "tev1" and not config.env_value("TOGETHER_API_KEY"):
         raise CallError("TOGETHER_API_KEY is not set", status="auth_missing")
     elif provider == "sage" and not config.env_value("SAGE_API_KEY"):

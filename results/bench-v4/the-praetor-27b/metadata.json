@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "the-praetor-27b",
+    "label": "Inevitable: The Praetor 27B",
+    "short_label": "The Praetor",
+    "vendor": "Inevitable.",
+    "provider": "inevitable",
+    "color": "#d97706",
+    "vision": true,
+    "api_model": "inevitable/praetor-27b",
+    "resolved_models": [
+      "inevitable/praetor-27b"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": {
+    "input_per_mtok": 0.12,
+    "output_per_mtok": 0,
+    "source_url": "https://docs.inevitableco.ai/pricing",
+    "as_of": "2026-12-03",
+    "note": "Published serverless input rate; output tokens are not billed."
+  },
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "4435e5ec309261d52888cbc9f0f4d6b89867c03c",
+    "git_dirty": false,
+    "git_commits": [
+      "4435e5ec309261d52888cbc9f0f4d6b89867c03c"
+    ]
+  },
+  "run": {
+    "run_id": "official-v4-the-praetor-27b",
+    "status": "completed",
+    "created_at": "2026-12-03T16:55:30.463127+00:00",
+    "completed_at": "2026-12-03T17:09:31.986437+00:00",
+    "published_at": "2026-12-03T20:40:38.419807+00:00",
+    "executions": 3,
+    "jobs": 2,
+    "timeout_seconds": 240,
+    "max_attempts": 6,
+    "endpoint_id": null,
+    "platform": {
+      "os": "Darwin",
+      "python": "3.12.7"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 3.257625037804246,
+      "tcp_connect_ms": 63.95529198925942,
+      "tls_handshake_ms": 111.80624994449317
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 994,
+    "accuracy": 0.9281045751633987,
+    "wilson95": [
+      0.9110558232990097,
+      0.9420931430230978
+    ],
+    "errors": 0,
+    "cost_usd": 0.0956412,
+    "cost_coverage": 0.9981360671015843,
+    "input_tokens": 797010,
+    "output_tokens": 0,
+    "latency_p50_ms": 1158.6146249901503,
+    "server_time_p50_ms_estimate": 915.6401660293341
+  }
+}
