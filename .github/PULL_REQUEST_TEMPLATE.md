@@ -31,7 +31,8 @@
 - Key type: <!-- a normal customer key, or one with special access (a dedicated deployment, higher limits). Never the key. -->
 - Affiliation: <!-- your relation to the model vendor or the provider, or "none" -->
 - Weights and access: <!-- "open, <link to the weights at a fixed revision>" or "closed, <how we get a key of
-     the kind a customer gets: I can give a key, public sign-up, enterprise only or none>". Never the key. -->
+     the kind a customer gets: I can give a key, public sign-up, enterprise only or none>", on one line. A bare
+     "open" or "closed" fails CI. Never the key. -->
 - Anything unusual: <!-- retries, errors, rate limits, git_dirty: true, a model update during the run -->
 
 ## Provider
