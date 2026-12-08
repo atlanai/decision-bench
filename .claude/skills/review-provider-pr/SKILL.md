@@ -167,5 +167,5 @@ with `gh pr comment <n> --body-file <file>`. Post it without showing it only whe
 - If another provider PR is open, check which one adds the `FIXED_ENDPOINTS` entry, and re-run CI on the one that
   merges second.
 - After the merge, `python3 -m decision_bench report` and the site build pass on `main`.
-- Clean up: delete the worktree `.env`, copy any run folder you want to keep (`runs/` is ignored), then
-  `git worktree remove /tmp/db-pr<n>`.
+- Clean up: delete the worktree `.env`, copy any run folder you want to keep (`runs/` is ignored), then remove the
+  PR worktree from step 1 with `git worktree remove`.
