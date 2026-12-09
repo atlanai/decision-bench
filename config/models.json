@@ -1099,7 +1099,7 @@
       "request": {
         "version": "1.4.0"
       },
-      "notes": "Native choice probabilities. Image rows use the benchmark text rendering."
+      "notes": "Native choice probabilities. Image rows use the benchmark text rendering. Public list price starts at €0.015 per 1M input tokens; output tokens are not billed."
     }
   ],
   "logos": {

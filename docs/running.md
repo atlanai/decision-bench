@@ -254,6 +254,17 @@ or `make check`. Tests use a local fake endpoint and never call a model.
   the path to the backend behind it. See [Latency](protocol.md) in the protocol for the formula and its limits.
 - File locking uses `fcntl`, so runs need Linux or macOS (or WSL on Windows).
 
+## Inola Decider Mini
+
+Set `INOLA_API_KEY` in the ignored `.env`. Create the key in the Inola console; a customer signs up there.
+The model name sent to the API is `decider-mini`. Pin the version with `request.version` in
+`config/models.json`. The published entry pins `1.4.0`. The adapter checks the returned model on every
+call, and the version only when the request set one. A missing `output_tokens` field stays null.
+Public list price starts at €0.015 per 1M input tokens ([inola.ai](https://inola.ai/)).
+Output tokens are not billed
+([tokens and billing](https://inola.ai/docs/concepts/tokens-and-billing/)).
+The benchmark price table is in USD, so this run leaves USD cost unavailable.
+
 ## Levanto Sage 1.3
 
 Set `SAGE_API_KEY` in the ignored `.env`. The hosted server selects its version;

@@ -77,8 +77,10 @@ def completion(model, case, timeout, api_model=None):
     except (ValueError, KeyError, TypeError) as e:
         raise CallError("Inola returned malformed transport output", status="invalid_transport_output") from e
 
-    if version and (raw.get("model"), raw.get("version")) != (payload["model"], version):
-        raise CallError("Inola returned a different model or version", status="model_mismatch")
+    if raw.get("model") != payload["model"]:
+        raise CallError("Inola returned a different model", status="model_mismatch")
+    if version and raw.get("version") != version:
+        raise CallError("Inola returned a different version", status="model_mismatch")
 
     usage = raw.get("usage") or {}
     resolved_model = raw.get("model")
@@ -99,7 +101,7 @@ def completion(model, case, timeout, api_model=None):
         "adapter_duration_ms": (time.perf_counter() - started) * 1000,
         "usage": {
             "input_tokens": usage.get("input_tokens"),
-            "output_tokens": usage.get("output_tokens", 0),
+            "output_tokens": usage.get("output_tokens"),
             "cached_input_tokens": usage.get("cached_input_tokens"),
             "reasoning_output_tokens": None,
         },
