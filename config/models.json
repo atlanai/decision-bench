@@ -1086,6 +1086,20 @@
       "request": {},
       "notes": "Sieve-31B-v4 (fine-tune of gemma-4-31B-it in two stages, a full fine-tune then a LoRA stage merged into the dense weights; bf16 weights, pinned Hub revision 464dc7f46e150407aec322634d321071ba4b433f), served with sieve-serve: it reads the state once and returns the probabilities of the option labels, with no text generation. Text only; image rows are answered from their text rendering. Run on 2x NVIDIA A100-SXM4-40GB in one node, the model's layers split over both GPUs, with the client on the same node (loopback); the latency reflects that setup.",
       "vision": false
+    },
+    {
+      "id": "inola-decider-mini-1.4.0",
+      "label": "Inola Decider Mini 1.4.0",
+      "short_label": "Decider Mini 1.4",
+      "vendor": "Inola",
+      "provider": "inola",
+      "model": "decider-mini",
+      "vision": false,
+      "color": "#0f766e",
+      "request": {
+        "version": "1.4.0"
+      },
+      "notes": "Native choice probabilities. Image rows use the benchmark text rendering. Public list price starts at €0.015 per 1M input tokens; output tokens are not billed."
     }
   ],
   "logos": {
@@ -1117,6 +1131,7 @@
     "Together AI": "together.ai",
     "TypeSafe": "typesafe.ai",
     "Upstage": "upstage.ai",
-    "Z.AI": "z.ai"
+    "Z.AI": "z.ai",
+    "Inola": "inola.ai"
   }
 }

@@ -1084,6 +1084,28 @@
       "completed_at": "2026-09-24T20:06:55.885806+00:00"
     },
     {
+      "model_id": "inola-decider-mini-1.4.0",
+      "label": "Inola Decider Mini 1.4.0",
+      "vendor": "Inola",
+      "provider": "inola",
+      "api_model": "decider-mini",
+      "accuracy": 0.8515406162464986,
+      "wilson95": [
+        0.828990639915668,
+        0.8715777042943068
+      ],
+      "correct": 912,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 501.4820420037722,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-04T06:18:03.145611+00:00"
+    },
+    {
       "model_id": "tev1-4b-experimental-openrouter",
       "label": "Tev1 4B Experimental (OpenRouter)",
       "vendor": "Together AI",
