@@ -600,6 +600,28 @@
       "completed_at": "2026-09-23T13:50:29.093424+00:00"
     },
     {
+      "model_id": "cloudflare-clef-2-modal",
+      "label": "Clef 2 (open weights on Modal)",
+      "vendor": "Cloudflare",
+      "provider": "laya",
+      "api_model": "Cloudflare/clef-2",
+      "accuracy": 0.9234360410831,
+      "wilson95": [
+        0.9059543320901291,
+        0.9378909377617264
+      ],
+      "correct": 989,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": null,
+      "cost_coverage": 0.0,
+      "cost_per_1000_rows_usd": null,
+      "latency_p50_ms": 1135.4034589603543,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-11T19:32:33.975851+00:00"
+    },
+    {
       "model_id": "glm-5.3-flash",
       "label": "GLM 5.3 Flash",
       "vendor": "Z.AI",
@@ -906,6 +928,28 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-03T17:56:57.717729+00:00"
+    },
+    {
+      "model_id": "cloudflare-clef-2",
+      "label": "Clef 2",
+      "vendor": "Cloudflare",
+      "provider": "workers-ai",
+      "api_model": "@cf/cloudflare/clef-2",
+      "accuracy": 0.8982259570494865,
+      "wilson95": [
+        0.8786710036237597,
+        0.9149343052887351
+      ],
+      "correct": 962,
+      "rows": 1071,
+      "errors": 30,
+      "cost_usd": 0.22131863999999998,
+      "cost_coverage": 0.9204244031830239,
+      "cost_per_1000_rows_usd": 0.2066467226890756,
+      "latency_p50_ms": 403.24999997392297,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-11T19:02:30.114426+00:00"
     },
     {
       "model_id": "cloudflare-clef-flash",

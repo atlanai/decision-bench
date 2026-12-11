@@ -728,6 +728,33 @@
       "notes": "Native Choice probabilities through OpenRouter's Decisions API. Text and image evidence. Hosted weights may update; returned model identity recorded."
     },
     {
+      "id": "cloudflare-clef-2",
+      "label": "Clef 2",
+      "vendor": "Cloudflare",
+      "provider": "workers-ai",
+      "model": "@cf/cloudflare/clef-2",
+      "vision": true,
+      "color": "#9a3412",
+      "pricing": {
+        "input_per_mtok": 0.24,
+        "output_per_mtok": 0,
+        "source_url": "https://developers.cloudflare.com/workers-ai/models/clef-2/",
+        "as_of": "2026-12-12"
+      },
+      "notes": "Native System One answers from Cloudflare's Workers AI REST API (@cf/cloudflare/clef-2), called directly, not through AI Gateway. Text and image evidence (images sent as data URIs). Hosted weights may update; returned model identity recorded."
+    },
+    {
+      "id": "cloudflare-clef-2-modal",
+      "label": "Clef 2 (open weights on Modal)",
+      "short_label": "Clef 2 (Modal)",
+      "vendor": "Cloudflare",
+      "provider": "laya",
+      "model": "Cloudflare/clef-2",
+      "vision": true,
+      "color": "#9a3412",
+      "notes": "Open weights at huggingface.co/Cloudflare/clef-2, pinned Hub revision 0fe0dd34811ce7402715d7f37ea48ae3147394df, served by scripts/serve_clef2.py with the model's own systemone() in BF16 on one Modal H100, the n-gram table in CPU RAM. Text and image evidence (images sent as data URIs), native probabilities in one forward pass. Inputs over 16,384 tokens are refused, not truncated. GPU time is an infrastructure cost and is not recorded as token pricing."
+    },
+    {
       "id": "heygen-decision-1",
       "label": "HeyGen Decision",
       "vendor": "HeyGen",

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "cloudflare-clef-2",
+    "label": "Clef 2",
+    "short_label": "Clef 2",
+    "vendor": "Cloudflare",
+    "provider": "workers-ai",
+    "color": "#9a3412",
+    "vision": true,
+    "api_model": "@cf/cloudflare/clef-2",
+    "resolved_models": [
+      "clef-2"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": {
+    "input_per_mtok": 0.24,
+    "output_per_mtok": 0,
+    "source_url": "https://developers.cloudflare.com/workers-ai/models/clef-2/",
+    "as_of": "2026-12-12"
+  },
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "91d5a71b89c88da8b1c7a8d7ceef2920c6a137b8",
+    "git_dirty": true,
+    "git_commits": [
+      "91d5a71b89c88da8b1c7a8d7ceef2920c6a137b8"
+    ]
+  },
+  "run": {
+    "run_id": "cloudflare-clef-2-bench-v4-r1",
+    "status": "completed_with_errors",
+    "created_at": "2026-12-11T18:57:44.497981+00:00",
+    "completed_at": "2026-12-11T19:02:30.114426+00:00",
+    "published_at": "2026-12-11T20:01:43.414314+00:00",
+    "executions": 3,
+    "jobs": 2,
+    "timeout_seconds": 180,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-c78fa713f6e7",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.13.11"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 3.2860420178622007,
+      "tcp_connect_ms": 4.801333881914616,
+      "tls_handshake_ms": 13.714625034481287
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1041,
+    "rows_error": 30,
+    "full": true
+  },
+  "totals": {
+    "correct": 962,
+    "accuracy": 0.8982259570494865,
+    "wilson95": [
+      0.8786710036237597,
+      0.9149343052887351
+    ],
+    "errors": 30,
+    "cost_usd": 0.22131863999999998,
+    "cost_coverage": 0.9204244031830239,
+    "input_tokens": 922161,
+    "output_tokens": 0,
+    "latency_p50_ms": 403.24999997392297,
+    "server_time_p50_ms_estimate": null
+  }
+}

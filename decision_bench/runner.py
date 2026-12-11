@@ -87,6 +87,8 @@ def endpoint_url(model):
         return endpoint()
     if provider == "laya":
         return adapters.laya_endpoint()
+    if provider == "workers-ai":
+        return adapters.workers_ai_endpoint()
     return FIXED_ENDPOINTS.get(provider)
 
 
@@ -97,7 +99,7 @@ def frozen_config(model, cases, all_cases, manifest, api_model=None):
            "model_id": model["id"], "provider": model["provider"], "api_model": api_model or model["model"],
            "request": model.get("request", {}), "vision": bool(model.get("vision")),
            "selected_case_ids": [c["id"] for c in cases]}
-    if model["provider"] in ("openai-compatible", "kev", "sieve", "prism", "quyet", "drex", "laya", "openrouter-decisions", "bielik-one"):
+    if model["provider"] in ("openai-compatible", "kev", "sieve", "prism", "quyet", "drex", "laya", "workers-ai", "openrouter-decisions", "bielik-one"):
         cfg["endpoint_id"] = openai_compat.endpoint_id(endpoint_url(model))
     return cfg
 
@@ -168,6 +170,9 @@ def preflight(model):
         api_key()
     elif provider == "laya":
         adapters.laya_key(adapters.laya_endpoint())
+    elif provider == "workers-ai":
+        adapters.workers_ai_endpoint()
+        adapters.workers_ai_key()
     elif provider in ("claude-cli", "codex-cli"):
         adapters.executable("claude" if provider == "claude-cli" else "codex")
 
