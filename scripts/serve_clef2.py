@@ -49,7 +49,6 @@ def download():
     cache.commit()
 
 
-# ponytail: one H100 holds the backbone only because the n-gram table stays in CPU RAM; move to H200 if it OOMs.
 @app.cls(image=image, gpu="H100", cpu=8, memory=(98304, 196608), volumes={"/hf": cache}, secrets=[secret],
          max_containers=1, scaledown_window=300, startup_timeout=1800, timeout=600)
 class Clef2:

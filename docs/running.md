@@ -34,6 +34,8 @@ precedence over `.env`.
 | `DREX_BASE_URL` | `drex` | Nace System One base URL ending in `/v1`. |
 | `NACE_API_KEY` | `drex` | Bearer key for Nace Console. |
 | `SARVAM_API_KEY` | `sarvam` | Sarvam API key for the hosted Sarvam-Prism Decisions API at `https://api.sarvam.ai/v2/systemone`. |
+| `CLOUDFLARE_API_TOKEN` | `workers-ai` | Cloudflare API token with Workers AI Read and Edit. |
+| `CLOUDFLARE_ACCOUNT_ID` | `workers-ai` | The Cloudflare account ID, letters and digits only. |
 | `PRISM_BASE_URL` | `prism` | Your Sarvam-Prism endpoint from `scripts/serve_prism.py`. HTTPS is required except for `localhost`. |
 | `PRISM_API_KEY` | `prism` | The bearer key you deployed that endpoint with. |
 | `QUYET_BASE_URL` | `quyet` | Your System One endpoint from `scripts/serve_quyet.py`. HTTPS is required except for local hosts. |
