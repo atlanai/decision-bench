@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -129,7 +130,7 @@ def workers_ai_endpoint():
     account = (env_value("CLOUDFLARE_ACCOUNT_ID") or "").strip()
     if not account:
         raise CallError("CLOUDFLARE_ACCOUNT_ID is not set; see .env.example", status="config_missing")
-    if not account.isalnum():
+    if not re.fullmatch(r"[A-Za-z0-9]+", account):
         raise CallError("CLOUDFLARE_ACCOUNT_ID must be letters and digits only", status="config_invalid")
     return WORKERS_AI_URL.format(account=account)
 
@@ -144,6 +145,8 @@ def workers_ai_key():
 def workers_ai(model, case, timeout, api_model=None):
     """A System One model on Workers AI: `model` is the catalog path (`@cf/<vendor>/<name>`), the body names `<name>`."""
     path = api_model or model["model"]
+    if not re.fullmatch(r"@cf/[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*", path):
+        raise CallError("A Workers AI model must be a catalog path like @cf/<vendor>/<name>", status="config_invalid")
     return systemone(model, case, timeout, path.rsplit("/", 1)[-1], workers_ai_endpoint() + path, workers_ai_key(),
                      "Workers AI", envelope="result")
 
@@ -191,9 +194,11 @@ def systemone(model, case, timeout, api_model, url, key, provider_name, *, paylo
         text = json.dumps(raw, ensure_ascii=False) if raw != original else redact(text)
     except ValueError:
         raise CallError(f"{provider_name} returned non-JSON content", status="invalid_transport_output")
+    if not isinstance(raw, dict):
+        raise CallError(f"{provider_name} returned JSON that is not an object", raw=raw, status="invalid_transport_output")
     response = raw.get(envelope) if envelope else raw
     if not isinstance(response, dict):
-        raise CallError(f"{provider_name} returned no {envelope}", status="invalid_transport_output")
+        raise CallError(f"{provider_name} returned no {envelope}", raw=raw, status="invalid_transport_output")
     usage = response.get("usage", {})
     return {"raw": raw, "response": response, "source": "native", "output_text": text,
             "resolved_model": response.get("model"), "http_status": status, "provider_duration_ms": None,
