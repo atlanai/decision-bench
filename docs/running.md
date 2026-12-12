@@ -556,11 +556,9 @@ python3 -m decision_bench run --model cloudflare-clef-2 --limit 5 --jobs 1
 python3 -m decision_bench run --model cloudflare-clef-2 --jobs 4 --rpm 240
 ```
 
-Workers AI rejects a request with HTTP 400 (`required properties at '/' are 'model,state,questions'`) when every
-option name in it contains `/`, although the body has all three fields and its published input schema allows `/`.
-One option name without `/`, in the same question or in another question, is enough for the request to pass, and a
-`/` in a question id is always refused. The 30 `eng-1` rows, whose options are all file paths, fail in every run and
-count as no answer. The corpus is not changed.
+Until 12 December 2026, Workers AI rejected a request with HTTP 400 (`required properties at '/' are
+'model,state,questions'`) when every option name in it contained `/`. That failed the 30 `eng-1` rows, whose options
+are all file paths. Cloudflare fixed it, and one `--retry-errors` pass on each run answered all 30 rows.
 
 ## Cloudflare Clef 2 from its open weights on Modal
 

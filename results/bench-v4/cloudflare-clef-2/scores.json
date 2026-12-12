@@ -5,15 +5,15 @@
   "corpus_sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
   "overall": {
     "rows": 1071,
-    "correct": 962,
-    "accuracy": 0.8982259570494865,
+    "correct": 992,
+    "accuracy": 0.9262371615312792,
     "wilson95": [
-      0.8786710036237597,
-      0.9149343052887351
+      0.9090130881693816,
+      0.940414399564625
     ],
-    "errors": 30,
-    "macro_category_accuracy": 0.9122197497558084,
-    "macro_task_f1": 0.8931199802704496
+    "errors": 0,
+    "macro_category_accuracy": 0.9304015679376266,
+    "macro_task_f1": 0.9216914088418782
   },
   "by_category": [
     {
@@ -75,11 +75,11 @@
       "id": "engineering",
       "name": "Engineering",
       "rows": 150,
-      "correct": 113,
-      "accuracy": 0.7533333333333333,
+      "correct": 143,
+      "accuracy": 0.9533333333333334,
       "wilson95": [
-        0.6785952428848271,
-        0.8154193799480086
+        0.9068124260764263,
+        0.9772137410981221
       ]
     },
     {
@@ -336,11 +336,11 @@
       "name": "Which file must change?",
       "category": "engineering",
       "rows": 30,
-      "correct": 0,
-      "accuracy": 0.0,
+      "correct": 30,
+      "accuracy": 1.0,
       "wilson95": [
-        0,
-        0.113517091390478
+        0.8864829086095221,
+        1
       ]
     },
     {
@@ -565,45 +565,45 @@
       "id": "real",
       "name": "real",
       "rows": 1071,
-      "correct": 962,
-      "accuracy": 0.8982259570494865,
+      "correct": 992,
+      "accuracy": 0.9262371615312792,
       "wilson95": [
-        0.8786710036237597,
-        0.9149343052887351
+        0.9090130881693816,
+        0.940414399564625
       ]
     }
   ],
   "calibration": {
-    "brier": 0.11334004332372719,
-    "log_loss": 0.20562007391469855,
-    "ece": 0.010583765609990397,
+    "brier": 0.1102799458636788,
+    "log_loss": 0.20056654865732892,
+    "ece": 0.009618860877684444,
     "high_confidence_errors": 19
   },
   "cost": {
-    "usd": 0.22131863999999998,
-    "coverage": 0.9204244031830239,
+    "usd": 0.22804632,
+    "coverage": 0.9224806201550387,
     "basis": [
       "price_table_estimate",
       "unavailable"
     ],
-    "per_1000_rows_usd": 0.2066467226890756
+    "per_1000_rows_usd": 0.21292840336134455
   },
   "latency_ms": {
-    "p50": 403.24999997392297,
+    "p50": 405.2937908563763,
     "p95": 755.8029999490827,
     "p99": 1218.8736250624047,
-    "mean": 447.5476851123346
+    "mean": 455.94497697395695
   },
   "tokens": {
-    "input": 922161,
+    "input": 950193,
     "output": 0,
     "cached_input": null,
     "reasoning_output": null,
-    "coverage": 0.9204244031830239
+    "coverage": 0.9224806201550387
   },
   "attempts": {
-    "attempts": 1131,
-    "retries": 60,
+    "attempts": 1161,
+    "retries": 90,
     "attempt_errors": 90,
     "incomplete_attempts": 0
   }

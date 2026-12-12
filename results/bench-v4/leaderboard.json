@@ -534,6 +534,28 @@
       "completed_at": "2026-09-23T14:20:57.286897+00:00"
     },
     {
+      "model_id": "cloudflare-clef-2",
+      "label": "Clef 2",
+      "vendor": "Cloudflare",
+      "provider": "workers-ai",
+      "api_model": "@cf/cloudflare/clef-2",
+      "accuracy": 0.9262371615312792,
+      "wilson95": [
+        0.9090130881693816,
+        0.940414399564625
+      ],
+      "correct": 992,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": 0.22804632,
+      "cost_coverage": 0.9224806201550387,
+      "cost_per_1000_rows_usd": 0.21292840336134455,
+      "latency_p50_ms": 405.2937908563763,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-12T07:47:51.482301+00:00"
+    },
+    {
       "model_id": "gpt-5.6-luna",
       "label": "GPT-5.6 Luna",
       "vendor": "OpenAI",
@@ -928,28 +950,6 @@
       "corpus_current": true,
       "full_coverage": true,
       "completed_at": "2026-11-03T17:56:57.717729+00:00"
-    },
-    {
-      "model_id": "cloudflare-clef-2",
-      "label": "Clef 2",
-      "vendor": "Cloudflare",
-      "provider": "workers-ai",
-      "api_model": "@cf/cloudflare/clef-2",
-      "accuracy": 0.8982259570494865,
-      "wilson95": [
-        0.8786710036237597,
-        0.9149343052887351
-      ],
-      "correct": 962,
-      "rows": 1071,
-      "errors": 30,
-      "cost_usd": 0.22131863999999998,
-      "cost_coverage": 0.9204244031830239,
-      "cost_per_1000_rows_usd": 0.2066467226890756,
-      "latency_p50_ms": 403.24999997392297,
-      "corpus_current": true,
-      "full_coverage": true,
-      "completed_at": "2026-12-11T19:02:30.114426+00:00"
     },
     {
       "model_id": "cloudflare-clef-flash",
