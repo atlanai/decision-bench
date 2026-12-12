@@ -9,6 +9,9 @@ from unittest.mock import MagicMock, patch
 
 from decision_bench import adapters, openai_compat, runner
 from decision_bench.errors import CallError
+from test_runner import args
+
+import fixtures
 
 CASE = {"id": "row-1", "state": {"message": "Please help with billing."},
         "questions": [{"id": "q", "type": "choice", "instructions": "Choose a team.",
@@ -256,6 +259,70 @@ class Laya(unittest.TestCase):
             with self.assertRaises(CallError) as cm:
                 adapters.laya_endpoint()
         self.assertEqual(cm.exception.status, "config_invalid")
+
+
+class WorkersAI(unittest.TestCase):
+    MODEL = {"id": "cloudflare-clef-2", "provider": "workers-ai", "model": "@cf/cloudflare/clef-2", "vision": True}
+    ENV = {"CLOUDFLARE_ACCOUNT_ID": "abc123", "CLOUDFLARE_API_TOKEN": "workers-test-token"}
+    RESULT = {"model": "clef-2", "answers": {"q": {"type": "choice", "choice": "billing",
+              "probabilities": {"billing": .9, "technical": .1}}}, "usage": {"input_tokens": 141, "output_tokens": 0}}
+
+    def call(self, body, env=ENV, api_model=None):
+        """`body` is built from the request, so a test can echo the URL back as a provider error page would."""
+        def respond(req, timeout):
+            response = MagicMock(status=200)
+            response.read.return_value = json.dumps(body(req)).encode()
+            response.__enter__.return_value = response
+            return response
+        opener = MagicMock()
+        opener.open.side_effect = respond
+        with patch.object(adapters, "env_value", side_effect=env.get), \
+                patch.object(adapters.urllib.request, "build_opener", return_value=opener):
+            out = adapters.call(self.MODEL, CASE, 10, api_model)
+        return out, opener.open.call_args.args[0]
+
+    def test_posts_system_one_body_to_the_account_model_path_and_reads_the_result_envelope(self):
+        out, req = self.call(lambda req: {"result": {**self.RESULT, "echo": req.full_url}, "success": True})
+        self.assertEqual(req.full_url, "https://api.cloudflare.com/client/v4/accounts/abc123/ai/run/@cf/cloudflare/clef-2")
+        self.assertEqual(req.get_header("Authorization"), "Bearer workers-test-token")
+        self.assertEqual(json.loads(req.data)["model"], "clef-2")
+        self.assertNotIn("PRIVATE_GOLD", req.data.decode())
+        self.assertEqual(out["resolved_model"], "clef-2")
+        self.assertEqual(out["usage"]["input_tokens"], 141)
+        self.assertEqual(out["response"]["echo"], "[ENDPOINT]")
+        self.assertNotIn("abc123", json.dumps(out))
+        self.assertNotIn("workers-test-token", json.dumps(out))
+
+    def test_account_id_and_model_path_cannot_change_the_url(self):
+        for account in ("", "abc/../x", "abc?x=1", "abc\u0663"):
+            with self.subTest(account=account), self.assertRaises(CallError) as cm:
+                self.call(lambda req: {}, {**self.ENV, "CLOUDFLARE_ACCOUNT_ID": account})
+            self.assertIn(cm.exception.status, ("config_missing", "config_invalid"))
+        for path in ("@cf/../clef-2", "@cf/cloudflare/clef-2?x=1", "@cf/cloudflare/clef-2/../x", "cloudflare/clef-2"):
+            with self.subTest(path=path), self.assertRaises(CallError) as cm:
+                self.call(lambda req: {}, api_model=path)
+            self.assertEqual(cm.exception.status, "config_invalid")
+
+    def test_a_body_without_a_result_object_is_a_transport_error_not_an_empty_answer(self):
+        for body in ({"success": False, "errors": [{"code": 5006, "message": "bad input"}]}, [self.RESULT]):
+            with self.subTest(body=body), self.assertRaises(CallError) as cm:
+                self.call(lambda req: body)
+            self.assertEqual(cm.exception.status, "invalid_transport_output")
+
+    def test_token_is_redacted_everywhere(self):
+        with patch.object(openai_compat, "env_value", side_effect=self.ENV.get):
+            self.assertNotIn("workers-test-token", openai_compat.redact("echo workers-test-token"))
+
+    def test_preflight_and_endpoint_id(self):
+        with fixtures.repo(self.ENV):
+            with patch("decision_bench.config.load_models", return_value=[self.MODEL]):
+                _, _, cfg, _ = runner.prepare(args(model="cloudflare-clef-2", run_id=None))
+            self.assertEqual(cfg["provider"], "workers-ai")
+            self.assertEqual(cfg["endpoint_id"], openai_compat.endpoint_id(adapters.WORKERS_AI_URL.format(account="abc123")))
+            self.assertNotIn("abc123", json.dumps(cfg))
+        with fixtures.repo({}), self.assertRaises(CallError) as cm:
+            runner.preflight(self.MODEL)
+        self.assertEqual(cm.exception.status, "config_missing")
 
 
 if __name__ == "__main__":

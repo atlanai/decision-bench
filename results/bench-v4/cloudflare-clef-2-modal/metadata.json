@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "cloudflare-clef-2-modal",
+    "label": "Clef 2 (open weights on Modal)",
+    "short_label": "Clef 2 (Modal)",
+    "vendor": "Cloudflare",
+    "provider": "laya",
+    "color": "#9a3412",
+    "vision": true,
+    "api_model": "Cloudflare/clef-2",
+    "resolved_models": [
+      "Cloudflare/clef-2"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": null,
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "91d5a71b89c88da8b1c7a8d7ceef2920c6a137b8",
+    "git_dirty": true,
+    "git_commits": [
+      "91d5a71b89c88da8b1c7a8d7ceef2920c6a137b8"
+    ]
+  },
+  "run": {
+    "run_id": "cloudflare-clef-2-modal-bench-v4-r1",
+    "status": "completed",
+    "created_at": "2026-12-11T19:10:28.849468+00:00",
+    "completed_at": "2026-12-11T19:32:33.975851+00:00",
+    "published_at": "2026-12-11T20:01:44.324083+00:00",
+    "executions": 3,
+    "jobs": 1,
+    "timeout_seconds": 180,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-e70f4bacd093",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.13.11"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.9242499731481075,
+      "tcp_connect_ms": 244.3958749063313,
+      "tls_handshake_ms": 258.6687500588596
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 989,
+    "accuracy": 0.9234360410831,
+    "wilson95": [
+      0.9059543320901291,
+      0.9378909377617264
+    ],
+    "errors": 0,
+    "cost_usd": null,
+    "cost_coverage": 0.0,
+    "input_tokens": 957919,
+    "output_tokens": 0,
+    "latency_p50_ms": 1135.4034589603543,
+    "server_time_p50_ms_estimate": 385.01870911568403
+  }
+}

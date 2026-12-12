@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -21,9 +22,11 @@ from .errors import CallError
 TYPESAFE_URL = "https://api.typesafe.ai/v1/systemone"
 DJEV_URL = "https://api.djev.dev/v1/request"
 SARVAM_URL = "https://api.sarvam.ai/v2/systemone"
+WORKERS_AI_URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/"
 # Credentials the harness itself uses are never passed to a CLI child process.
 HARNESS_SECRETS = ["BIELIK_ONE_API_KEY", "BIELIK_ONE_BASE_URL", "DECISION_BENCH_API_KEY", "DECISION_BENCH_BASE_URL", "OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "DJEV_API_KEY", "SAGE_API_KEY", "TOGETHER_API_KEY",
                    "LAYA_API_KEY", "LAYA_BASE_URL", "KEV_API_KEY", "KEV_BASE_URL", "SIEVE_API_KEY", "SIEVE_BASE_URL", "PRISM_API_KEY", "PRISM_BASE_URL", "QUYET_API_KEY", "QUYET_BASE_URL", "SARVAM_API_KEY", "NACE_API_KEY", "DREX_BASE_URL",
+                   "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID",
                    "ANTHROPIC_MODEL", "CLAUDE_CODE_SUBAGENT_MODEL", "CLAUDECODE"]
 
 
@@ -68,6 +71,8 @@ def call(model, case, timeout, api_model=None):
         return completion(model, case, timeout, api_model)
     if provider == "laya":
         return laya(model, case, timeout, api_model)
+    if provider == "workers-ai":
+        return workers_ai(model, case, timeout, api_model)
     if provider in ("claude-cli", "codex-cli"):
         return cli(model, case, timeout, api_model)
     raise ValueError(f"Unknown provider {provider}")
@@ -120,7 +125,33 @@ def laya(model, case, timeout, api_model=None):
     return systemone(model, case, timeout, api_model, url, laya_key(url), "Laya")
 
 
-def systemone(model, case, timeout, api_model, url, key, provider_name, *, payload=None, extra=None):
+def workers_ai_endpoint():
+    """The account's Workers AI run URL; the model path is appended per call."""
+    account = (env_value("CLOUDFLARE_ACCOUNT_ID") or "").strip()
+    if not account:
+        raise CallError("CLOUDFLARE_ACCOUNT_ID is not set; see .env.example", status="config_missing")
+    if not re.fullmatch(r"[A-Za-z0-9]+", account):
+        raise CallError("CLOUDFLARE_ACCOUNT_ID must be letters and digits only", status="config_invalid")
+    return WORKERS_AI_URL.format(account=account)
+
+
+def workers_ai_key():
+    key = env_value("CLOUDFLARE_API_TOKEN")
+    if not key:
+        raise CallError("CLOUDFLARE_API_TOKEN is not set; see .env.example", status="auth_missing")
+    return key
+
+
+def workers_ai(model, case, timeout, api_model=None):
+    """A System One model on Workers AI: `model` is the catalog path (`@cf/<vendor>/<name>`), the body names `<name>`."""
+    path = api_model or model["model"]
+    if not re.fullmatch(r"@cf/[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*", path):
+        raise CallError("A Workers AI model must be a catalog path like @cf/<vendor>/<name>", status="config_invalid")
+    return systemone(model, case, timeout, path.rsplit("/", 1)[-1], workers_ai_endpoint() + path, workers_ai_key(),
+                     "Workers AI", envelope="result")
+
+
+def systemone(model, case, timeout, api_model, url, key, provider_name, *, payload=None, extra=None, envelope=None):
     def redact(value):
         return openai_compat.redact(value, extra_secrets=(key,), extra_endpoints=(url,))
 
@@ -163,9 +194,14 @@ def systemone(model, case, timeout, api_model, url, key, provider_name, *, paylo
         text = json.dumps(raw, ensure_ascii=False) if raw != original else redact(text)
     except ValueError:
         raise CallError(f"{provider_name} returned non-JSON content", status="invalid_transport_output")
-    usage = raw.get("usage", {})
-    return {"raw": raw, "response": raw, "source": "native", "output_text": text,
-            "resolved_model": raw.get("model"), "http_status": status, "provider_duration_ms": None,
+    if not isinstance(raw, dict):
+        raise CallError(f"{provider_name} returned JSON that is not an object", raw=raw, status="invalid_transport_output")
+    response = raw.get(envelope) if envelope else raw
+    if not isinstance(response, dict):
+        raise CallError(f"{provider_name} returned no {envelope}", raw=raw, status="invalid_transport_output")
+    usage = response.get("usage", {})
+    return {"raw": raw, "response": response, "source": "native", "output_text": text,
+            "resolved_model": response.get("model"), "http_status": status, "provider_duration_ms": None,
             "adapter_duration_ms": (time.perf_counter() - started) * 1000,
             "usage": {"input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
                       "cached_input_tokens": usage.get("cached_input_tokens"), "reasoning_output_tokens": None},
