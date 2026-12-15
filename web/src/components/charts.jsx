@@ -346,7 +346,13 @@ export function Radar({axes, series, min: realMin, empty, label}) {
   const live = series.map(x => ({...x, values: axes.map(a => motion.value(x.key, a.key))}));
   const focus = k => ({onPointerEnter: () => setHot(k), onPointerLeave: () => setHot(null), onFocus: () => setHot(k), onBlur: () => setHot(null)});
   const fade = k => hot && hot !== k ? .18 : 1;
-  return <div ref={box}><Chart label={label}>{w => {
+  return <div ref={box}>
+    {series.length > 0 && <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Models shown">
+      {series.map(x => <li key={x.key} className="inline-flex min-w-0 items-center gap-1.5" {...focus(x.key)} style={{opacity: fade(x.key), transition: 'opacity .2s ease'}}>
+        <svg viewBox="-6 -6 12 12" className="size-3 shrink-0" aria-hidden="true"><path d={MARKS[x.shape](0, 0)} fill={x.color} /></svg>
+        <span className="truncate">{x.name}</span></li>)}
+    </ul>}
+    <Chart label={label}>{w => {
     const padX = w < 420 ? 64 : 88, R = Math.max(60, Math.min(210, w / 2 - padX)), h = 2 * R + 64, cx = w / 2, cy = h / 2, n = axes.length;
     const d0 = min, r = lin(d0, 1, 0, R);
     const at = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + Math.cos(a) * r(v), cy + Math.sin(a) * r(v)]; };
