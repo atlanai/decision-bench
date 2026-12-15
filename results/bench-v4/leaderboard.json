@@ -50,6 +50,28 @@
       "completed_at": "2026-10-13T17:05:19.522936+00:00"
     },
     {
+      "model_id": "gemini-decision-2",
+      "label": "Gemini Decision 2",
+      "vendor": "Google",
+      "provider": "openrouter-decisions",
+      "api_model": "google/gemini-decision-2",
+      "accuracy": 0.945845004668534,
+      "wilson95": [
+        0.9306275192664816,
+        0.9578754936425834
+      ],
+      "correct": 1013,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": 0.0941343,
+      "cost_coverage": 1.0,
+      "cost_per_1000_rows_usd": 0.08789383753501401,
+      "latency_p50_ms": 170.027791056782,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-15T22:21:28.352800+00:00"
+    },
+    {
       "model_id": "liquid-d1.2-ultra",
       "label": "d1.2-ultra",
       "vendor": "Liquid AI",
