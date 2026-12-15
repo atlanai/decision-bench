@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "suite": "bench-v4",
+  "model": {
+    "id": "gemini-decision-2",
+    "label": "Gemini Decision 2",
+    "short_label": "Gemini Decision 2",
+    "vendor": "Google",
+    "provider": "openrouter-decisions",
+    "color": "#1a73e8",
+    "vision": true,
+    "api_model": "google/gemini-decision-2",
+    "resolved_models": [
+      "google/gemini-decision-2-20261215"
+    ]
+  },
+  "decision_pricing": null,
+  "request": {},
+  "pricing": {
+    "input_per_mtok": 0.1,
+    "output_per_mtok": 0,
+    "source_url": "https://openrouter.ai/google/gemini-decision-2",
+    "as_of": "2026-12-16"
+  },
+  "prompt_version": "choice-v1",
+  "corpus": {
+    "version": "1.0",
+    "sha256": "3599baea0d9c7e4e3d86c8b06af96e6850edca037b334bbc6b4e1a0033021725",
+    "current": true
+  },
+  "harness": {
+    "version": "0.3.0",
+    "git_commit": "20b244504f8275e6a9c1e0be30f6459c8363345e",
+    "git_dirty": false,
+    "git_commits": [
+      "20b244504f8275e6a9c1e0be30f6459c8363345e"
+    ]
+  },
+  "run": {
+    "run_id": "gemini-decision-2-bench-v4-r1",
+    "status": "completed",
+    "created_at": "2026-12-15T22:18:47.210585+00:00",
+    "completed_at": "2026-12-15T22:21:28.352800+00:00",
+    "published_at": "2026-12-15T22:21:42.930116+00:00",
+    "executions": 1,
+    "jobs": 2,
+    "timeout_seconds": 180,
+    "max_attempts": 2,
+    "endpoint_id": "endpoint-bc609ec27097",
+    "platform": {
+      "os": "Darwin",
+      "python": "3.13.11"
+    },
+    "network_baseline": {
+      "probes": 5,
+      "dns_ms": 2.061542123556137,
+      "tcp_connect_ms": 4.473415669053793,
+      "tls_handshake_ms": 13.742083683609962
+    }
+  },
+  "coverage": {
+    "rows_in_corpus": 1071,
+    "rows_selected": 1071,
+    "rows_completed": 1071,
+    "rows_ok": 1071,
+    "rows_error": 0,
+    "full": true
+  },
+  "totals": {
+    "correct": 1013,
+    "accuracy": 0.945845004668534,
+    "wilson95": [
+      0.9306275192664816,
+      0.9578754936425834
+    ],
+    "errors": 0,
+    "cost_usd": 0.0941343,
+    "cost_coverage": 1.0,
+    "input_tokens": 941343,
+    "output_tokens": 0,
+    "latency_p50_ms": 170.027791056782,
+    "server_time_p50_ms_estimate": 145.27733391150832
+  }
+}
