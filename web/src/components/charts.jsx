@@ -203,8 +203,9 @@ export function RecordGrid({runs, cases, marks = false}) {
   return <div ref={ref} role="img" tabIndex={0} aria-label="Result of every model on every row" className="w-full min-w-0 overflow-x-auto pb-1">{body}</div>;
 }
 
+const LEGEND_ROW = 'mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground';
 export const Legend = ({items}) => (
-  <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+  <div className={LEGEND_ROW}>
     {items.map(([kind, color, text]) => <span key={text} className="inline-flex items-center gap-1.5">
       <i className={cn('inline-block', kind === 'bar' ? 'h-3 w-1' : 'size-2.5 rounded-[2px]', kind === 'box' && 'border')} style={kind === 'hatch' ? {background: 'repeating-linear-gradient(45deg,var(--bad) 0 1.5px,transparent 1.5px 4px)'} : kind === 'box' ? {borderColor: color} : {background: color}} />{text}
     </span>)}
@@ -293,7 +294,7 @@ function DitherGlow({w, h, cx, cy, R, n}) {
   </>;
 }
 
-/* Radar: one spoke per axis, one closed shape per series. series: {key,color,shape,values,tips}, where values[i] is
+/* Radar: one spoke per axis, one closed shape per series. series: {key,name,color,shape,values,tips}, where values[i] is
    an accuracy or null (not evaluated: the shape breaks at that spoke) and shape names the marker (MARKS), a second cue
    besides colour. The scale starts at min, so the caption must say where. With no series, the empty frame carries the
    empty message in its centre. */
@@ -307,7 +308,7 @@ export const MARKS = {
 /* Colour and marker for each slot in a chart of a few picked models (the radar, Compare), with ink as the fifth. A model
    keeps its slot while others come and go. */
 export const SLOTS = [['var(--series-1)', 'circle'], ['var(--series-2)', 'square'], ['var(--series-3)', 'triangle'], ['var(--series-4)', 'diamond'], ['var(--foreground)', 'cross']];
-export const Mark = ({slot, className}) => <svg viewBox="-6 -6 12 12" className={cn('size-3 shrink-0', className)} aria-hidden="true"><path d={MARKS[SLOTS[slot][1]](0, 0)} fill={SLOTS[slot][0]} /></svg>;
+export const Mark = ({slot, color = SLOTS[slot][0], shape = SLOTS[slot][1], className}) => <svg viewBox="-6 -6 12 12" className={cn('size-3 shrink-0', className)} aria-hidden="true"><path d={MARKS[shape](0, 0)} fill={color} /></svg>;
 /* The radar's drawn values, eased toward the real ones: the shapes grow out of the centre the first time the chart
    scrolls into view, and glide when a model, the scale or a filter changes. A value is keyed by series and axis, so a
    new series or axis starts at the centre. With reduced motion every change lands at once. */
@@ -340,13 +341,18 @@ function useRadarMotion(ref, axes, series, min) {
   return {min: at.min, value: (s, a) => { const v = target.get(`${s}|${a}`); return v == null ? null : at.vals.get(`${s}|${a}`) ?? at.min; }};
 }
 
-/* hot: the series under the pointer comes forward with a light fill; the others fade. */
+/* hot: the series under the pointer, on the chart or in its legend, comes forward with a light fill; the others fade. */
 export function Radar({axes, series, min: realMin, empty, label}) {
   const box = useRef(null), [hot, setHot] = useState(null), motion = useRadarMotion(box, axes, series, realMin), min = motion.min;
   const live = series.map(x => ({...x, values: axes.map(a => motion.value(x.key, a.key))}));
   const focus = k => ({onPointerEnter: () => setHot(k), onPointerLeave: () => setHot(null), onFocus: () => setHot(k), onBlur: () => setHot(null)});
   const fade = k => hot && hot !== k ? .18 : 1;
-  return <div ref={box}><Chart label={label}>{w => {
+  return <div ref={box}>
+    {series.length > 0 && <div className={LEGEND_ROW} aria-hidden="true">
+      {series.map(x => <span key={x.key} className="inline-flex min-w-0 items-center gap-1.5" onPointerEnter={() => setHot(x.key)} onPointerLeave={() => setHot(null)}>
+        <Mark color={x.color} shape={x.shape} /><span className="truncate">{x.name}</span></span>)}
+    </div>}
+    <Chart label={label}>{w => {
     const padX = w < 420 ? 64 : 88, R = Math.max(60, Math.min(210, w / 2 - padX)), h = 2 * R + 64, cx = w / 2, cy = h / 2, n = axes.length;
     const d0 = min, r = lin(d0, 1, 0, R);
     const at = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + Math.cos(a) * r(v), cy + Math.sin(a) * r(v)]; };

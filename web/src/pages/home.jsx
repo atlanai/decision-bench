@@ -220,9 +220,9 @@ export function UseCaseRadar({route, runs, cases, start}) {
   const save = next => go(withQ(route, {radar: next.map(x => x ? B.keyOf(x[0]) : '').join(',').replace(/,+$/, '') || ','}));
   const toggle = x => { const next = slots.slice(), at = slotOf.get(x[0].id); if (at != null) next[at] = null; else { const free = next.indexOf(null); if (free < 0) return; next[free] = x; } save(next); };
   const rows = k => cases.filter(c => B.catKey(c) === k), full = !slots.includes(null);
-  const series = slots.flatMap((x, i) => { if (!x) return []; const [r] = x, ms = cats.map(k => B.subsetMetrics(r, rows(k)));
-    return [{key: r.id, color: SLOTS[i][0], shape: SLOTS[i][1], values: ms.map(m => m.questions ? m.accuracy : null),
-      tips: ms.map((m, j) => m.questions ? tip(`${B.runName(r)} · ${B.catInfo(cats[j]).name}`, [['Accuracy', pct(m.accuracy)], ['95% interval', ciText(m.wilson)], ['Correct', `${m.correct}/${m.questions}`]]) : null)}]; });
+  const series = slots.flatMap((x, i) => { if (!x) return []; const [r] = x, name = B.runName(r), ms = cats.map(k => B.subsetMetrics(r, rows(k)));
+    return [{key: r.id, name, color: SLOTS[i][0], shape: SLOTS[i][1], values: ms.map(m => m.questions ? m.accuracy : null),
+      tips: ms.map((m, j) => m.questions ? tip(`${name} · ${B.catInfo(cats[j]).name}`, [['Accuracy', pct(m.accuracy)], ['95% interval', ciText(m.wilson)], ['Correct', `${m.correct}/${m.questions}`]]) : null)}]; });
   const vals = series.flatMap(x => x.values.filter(v => v != null)), [min] = zoomDomain(vals.length ? vals : [.9], .1);
   return <Section title="Accuracy by use case" description={`One spoke per use case. Tick up to ${SLOTS.length} models in the list.`}>
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
