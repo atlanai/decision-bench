@@ -20,7 +20,7 @@
     "input_per_mtok": 0.1,
     "output_per_mtok": 0,
     "source_url": "https://openrouter.ai/google/gemini-decision-2",
-    "as_of": "2026-12-16"
+    "as_of": "2026-12-15"
   },
   "prompt_version": "choice-v1",
   "corpus": {
@@ -30,19 +30,20 @@
   },
   "harness": {
     "version": "0.3.0",
-    "git_commit": "20b244504f8275e6a9c1e0be30f6459c8363345e",
+    "git_commit": "5ac1284ac75cfe07bfd2a4373667f5e95cd8af05",
     "git_dirty": false,
     "git_commits": [
-      "20b244504f8275e6a9c1e0be30f6459c8363345e"
+      "20b244504f8275e6a9c1e0be30f6459c8363345e",
+      "5ac1284ac75cfe07bfd2a4373667f5e95cd8af05"
     ]
   },
   "run": {
     "run_id": "gemini-decision-2-bench-v4-r1",
     "status": "completed",
     "created_at": "2026-12-15T22:18:47.210585+00:00",
-    "completed_at": "2026-12-15T22:21:28.352800+00:00",
-    "published_at": "2026-12-15T22:21:42.930116+00:00",
-    "executions": 1,
+    "completed_at": "2026-12-15T22:49:23.240598+00:00",
+    "published_at": "2026-12-15T22:49:23.596050+00:00",
+    "executions": 2,
     "jobs": 2,
     "timeout_seconds": 180,
     "max_attempts": 2,

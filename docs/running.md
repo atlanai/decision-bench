@@ -456,6 +456,16 @@ free (12 November 2026); provider-reported cost takes precedence.
 
 [OpenRouter model](https://openrouter.ai/typesafe/jev-1.14)
 
+## Gemini Decision 2 via OpenRouter
+
+Use the ignored `OPENROUTER_API_KEY` and model id `gemini-decision-2`. It sends native Choice questions with text and
+image evidence to OpenRouter's Decisions endpoint. The entry sends `google/gemini-decision-2`, which OpenRouter served as
+`google/gemini-decision-2-20261215` on 15 December 2026. The `~google/gemini-decision-latest` alias also pointed to
+it that day, but an alias moves to the next release, so the entry does not use it. Input costs $0.10 per million
+tokens and output is free (15 December 2026); provider-reported cost takes precedence.
+
+[OpenRouter model](https://openrouter.ai/google/gemini-decision-2)
+
 ## Every decision model on OpenRouter
 
 On 21 and 22 November 2026, OpenRouter listed 45 models with the `decisions` output modality

@@ -69,7 +69,7 @@
       "latency_p50_ms": 170.027791056782,
       "corpus_current": true,
       "full_coverage": true,
-      "completed_at": "2026-12-15T22:21:28.352800+00:00"
+      "completed_at": "2026-12-15T22:49:23.240598+00:00"
     },
     {
       "model_id": "liquid-d1.2-ultra",
