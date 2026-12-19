@@ -8,10 +8,11 @@ import re
 
 from . import corpus
 
-PROVIDERS = {"bielik-one", "openai-compatible", "openrouter-decisions", "typesafe", "kev", "sieve", "prism", "quyet", "sarvam", "drex", "djev", "sage", "tev1", "laya", "workers-ai", "claude-cli", "codex-cli"}
+PROVIDERS = {"bielik-one", "decisionmodels", "openai-compatible", "openrouter-decisions", "typesafe", "kev", "sieve", "prism", "quyet", "sarvam", "drex", "djev", "sage", "tev1", "laya", "workers-ai", "claude-cli", "codex-cli"}
 MODEL_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,63}")
 REQUEST_KEYS = {
     "bielik-one": {"read_twice", "read_twice_max_input_tokens", "permutations", "questions_before_state", "reasoning", "temperature"},
+    "decisionmodels": {"region"},
     "openrouter-decisions": {"image_min_side", "image_max_side", "state_as_text"},
     "openai-compatible": {"response_format", "token_limit_field", "max_output_tokens", "reasoning_effort",
                           "temperature", "json_wrapper_policy"},
@@ -32,7 +33,7 @@ REQUEST_KEYS = {
 }
 MODEL_KEYS = {"id", "label", "short_label", "vendor", "provider", "model", "color", "request", "pricing", "notes",
               "vision"}
-PRICING_KEYS = {"input_per_mtok", "cached_input_per_mtok", "output_per_mtok", "source_url", "as_of", "note"}
+PRICING_KEYS = {"input_per_mtok", "image_input_per_mtok", "cached_input_per_mtok", "output_per_mtok", "source_url", "as_of", "note"}
 
 
 class ConfigError(ValueError):
@@ -83,6 +84,8 @@ def _check_model(m):
         raise ConfigError(f"{where}: image_min_side is larger than image_max_side")
     if not isinstance(request.get("state_as_text", False), bool):
         raise ConfigError(f"{where}: state_as_text must be true or false")
+    if "region" in request and (not isinstance(request["region"], str) or not request["region"].strip()):
+        raise ConfigError(f"{where}: region must be a non-empty string")
     if "vision" in m and not isinstance(m["vision"], bool):
         raise ConfigError(f"{where}: vision must be true or false")
     pricing = m.get("pricing")
@@ -93,6 +96,10 @@ def _check_model(m):
             value = pricing.get(key)
             if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0 or not math.isfinite(value):
                 raise ConfigError(f"{where}: pricing.{key} must be a non-negative number")
+        if "image_input_per_mtok" in pricing:
+            value = pricing["image_input_per_mtok"]
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0 or not math.isfinite(value):
+                raise ConfigError(f"{where}: pricing.image_input_per_mtok must be a non-negative number")
         if not str(pricing.get("source_url", "")).startswith("https://"):
             raise ConfigError(f"{where}: pricing.source_url must be an https URL")
 
@@ -134,14 +141,15 @@ def display(m):
             "vision": bool(m.get("vision"))}
 
 
-def estimate_cost(pricing, usage):
+def estimate_cost(pricing, usage, *, has_images=False):
     """Price-table estimate in USD, or None when a price or token count is unknown."""
     if not pricing or not usage:
         return None
     ins, out = usage.get("input_tokens"), usage.get("output_tokens")
     if ins is None or out is None:
         return None
+    in_rate = pricing["image_input_per_mtok"] if (has_images and "image_input_per_mtok" in pricing) else pricing["input_per_mtok"]
     cached = min(usage.get("cached_input_tokens") or 0, ins)
-    cached_rate = pricing.get("cached_input_per_mtok", pricing["input_per_mtok"])
-    return ((ins - cached) * pricing["input_per_mtok"] + cached * cached_rate
+    cached_rate = pricing.get("cached_input_per_mtok", in_rate)
+    return ((ins - cached) * in_rate + cached * cached_rate
             + out * pricing["output_per_mtok"]) / 1_000_000
