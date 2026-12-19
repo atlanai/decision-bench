@@ -70,6 +70,9 @@ def endpoint_url(model):
     if provider == "bielik-one":
         from .bielik_one import endpoint
         return endpoint()
+    if provider == "decisionmodels":
+        from .decisionmodels import endpoint
+        return endpoint()
     if provider == "openai-compatible":
         return openai_compat.base_url()
     if provider == "kev":
@@ -99,7 +102,7 @@ def frozen_config(model, cases, all_cases, manifest, api_model=None):
            "model_id": model["id"], "provider": model["provider"], "api_model": api_model or model["model"],
            "request": model.get("request", {}), "vision": bool(model.get("vision")),
            "selected_case_ids": [c["id"] for c in cases]}
-    if model["provider"] in ("openai-compatible", "kev", "sieve", "prism", "quyet", "drex", "laya", "workers-ai", "openrouter-decisions", "bielik-one"):
+    if model["provider"] in ("openai-compatible", "kev", "sieve", "prism", "quyet", "drex", "laya", "workers-ai", "openrouter-decisions", "bielik-one", "decisionmodels"):
         cfg["endpoint_id"] = openai_compat.endpoint_id(endpoint_url(model))
     return cfg
 
@@ -125,7 +128,7 @@ def select(all_cases, ids=None, limit=None):
 def add_estimated_cost(target, model):
     """Fill cost from config/models.json pricing when the provider reported none."""
     if target.get("cost_usd") is None:
-        estimate = config.estimate_cost(model.get("pricing"), target.get("usage"))
+        estimate = config.estimate_cost(model.get("pricing"), target.get("usage"), has_images=bool(target.get("images_sent")))
         if estimate is not None:
             target.update(cost_usd=estimate, cost_basis="price_table_estimate",
                           cost_source=model["pricing"]["source_url"])
@@ -138,6 +141,9 @@ def preflight(model):
     if provider == "bielik-one":
         from .bielik_one import endpoint
         endpoint()
+    elif provider == "decisionmodels":
+        from .decisionmodels import endpoint, api_key
+        api_key(endpoint())
     elif provider == "openai-compatible":
         openai_compat.api_key(openai_compat.base_url())
     elif provider == "openrouter-decisions":

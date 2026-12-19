@@ -1129,6 +1129,28 @@
       "request": {},
       "notes": "Sieve-31B-v4 (fine-tune of gemma-4-31B-it in two stages, a full fine-tune then a LoRA stage merged into the dense weights; bf16 weights, pinned Hub revision 464dc7f46e150407aec322634d321071ba4b433f), served with sieve-serve: it reads the state once and returns the probabilities of the option labels, with no text generation. Text only; image rows are answered from their text rendering. Run on 2x NVIDIA A100-SXM4-40GB in one node, the model's layers split over both GPUs, with the client on the same node (loopback); the latency reflects that setup.",
       "vision": false
+    },
+    {
+      "id": "reax-1.5",
+      "label": "REAX 1.5",
+      "short_label": "REAX 1.5",
+      "vendor": "Decision Models",
+      "color": "#0f766e",
+      "provider": "decisionmodels",
+      "model": "reax-1.5",
+      "vision": true,
+      "request": {
+        "region": "eu"
+      },
+      "pricing": {
+        "input_per_mtok": 0.041,
+        "image_input_per_mtok": 0.285,
+        "output_per_mtok": 0.0,
+        "source_url": "https://decisionmodels.io/pricing",
+        "as_of": "2026-12-19",
+        "note": "EU tier list rates: $0.041/1M input tokens for text requests (/v1/systemone) and $0.285/1M input tokens for image requests (/v1/multimodal); output tokens are free."
+      },
+      "notes": "Decision Models hosted API (Hosting in EU), native choice probabilities for text (/v1/systemone) and images (/v1/multimodal, 1 image per request); no model fallback. Open weights at huggingface.co/decisionmodels/REAX-1.5 (revision 2313ffadf13508bbd6ff0683b36903560fbe753c)."
     }
   ],
   "logos": {
@@ -1160,6 +1182,7 @@
     "Together AI": "together.ai",
     "TypeSafe": "typesafe.ai",
     "Upstage": "upstage.ai",
-    "Z.AI": "z.ai"
+    "Z.AI": "z.ai",
+    "Decision Models": "decisionmodels.io"
   }
 }

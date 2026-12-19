@@ -6,6 +6,28 @@
   "note": "Sorted by accuracy. The site ranks each model with a 95% range of places from paired row comparisons.",
   "models": [
     {
+      "model_id": "reax-1.5",
+      "label": "REAX 1.5",
+      "vendor": "Decision Models",
+      "provider": "decisionmodels",
+      "api_model": "reax-1.5",
+      "accuracy": 0.9514472455648926,
+      "wilson95": [
+        0.936883405976834,
+        0.9627840426965334
+      ],
+      "correct": 1019,
+      "rows": 1071,
+      "errors": 0,
+      "cost_usd": 0.058289670999999946,
+      "cost_coverage": 1.0,
+      "cost_per_1000_rows_usd": 0.054425463118580715,
+      "latency_p50_ms": 923.6612230000674,
+      "corpus_current": true,
+      "full_coverage": true,
+      "completed_at": "2026-12-19T08:57:54.551451+00:00"
+    },
+    {
       "model_id": "microsoft-decision-1.1",
       "label": "Microsoft-Decision-1.1",
       "vendor": "Microsoft",
